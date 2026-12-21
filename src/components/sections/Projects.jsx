@@ -47,7 +47,7 @@ export default function Projects() {
         <div className="exhibits">
           {featuredProjects.map(item => {
             const shot = artworkFor(item) ?? item.illustration;
-            const caption = item.id === 'unipilot' ? 'Interface concept' : 'Illustrative hardware';
+            const caption = 'Illustrative hardware';
             const live = actionsFor(item).find(action => action.href === item.liveUrl);
             return (
               <article key={item.id} className="exhibit" data-project={item.id}>

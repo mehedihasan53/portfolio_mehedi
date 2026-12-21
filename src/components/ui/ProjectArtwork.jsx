@@ -10,7 +10,7 @@ export default function ProjectArtwork({ project }) {
       alt={image.alt}
       loading="lazy"
       decoding="async"
-      style={{ objectFit: 'cover' }}
+      style={{ objectFit: 'cover', aspectRatio: 'auto 8 / 5' }}
     />
   );
 }

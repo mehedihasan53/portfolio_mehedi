@@ -52,7 +52,7 @@ export default function ProjectModal({ project, onClose }) {
           {project.illustration ? (
             <figure>
               <img className="art" alt={project.illustration.alt} src={project.illustration.src} />
-              <figcaption>{project.id === 'unipilot' ? 'Concept illustration with sample data' : 'Illustrative hardware · Original prototype photo unavailable'}</figcaption>
+              <figcaption>Illustrative hardware · Original prototype photo unavailable</figcaption>
             </figure>
           ) : <ProjectArtwork project={project} />}
           <div className="in" style={artworkFor(project) ? undefined : { paddingTop: 62 }}>

@@ -41,8 +41,10 @@ test('private and restricted records fail closed', () => {
   assert.equal(artworkFor(school).src, '/images/projects/at-taysir-home.jpg');
   assert.ok(existsSync('dist' + artworkFor(school).src));
   assert.equal(artworkFor({ ...school, screenshots: [{ src: '/other.jpg' }] }), null);
-  assert.equal(artworkFor(pilot), null);
-  assert.equal(pilot.screenshots.length, 0);
+  assert.equal(artworkFor(pilot).src, '/images/projects/unipilot-home.jpg');
+  assert.ok(existsSync('dist' + artworkFor(pilot).src));
+  assert.equal(artworkFor({ ...pilot, screenshots: [{ src: '/other.jpg' }] }), null);
+  assert.deepEqual(actionsFor({ ...pilot, liveUrl: 'https://example.org' }), []);
   assert.deepEqual(actionsFor({ ...school, liveUrl: 'https://example.org' }), []);
   for (const item of [school, pilot]) {
     assert.equal(item.repositoryUrl, null);

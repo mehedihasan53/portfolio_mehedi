@@ -15,6 +15,7 @@ function project(record) {
 }
 
 const madrasaHomepage = 'https://at-taysir-madrasa.vercel.app/';
+const uniPilotHomepage = 'https://unipilot-neon.vercel.app';
 
 export const featuredProjects = [
   {
@@ -100,18 +101,23 @@ export const featuredProjects = [
   },
   {
     id: 'unipilot',
-    illustration: { src: '/workbench/unipilot.svg', alt: 'UniPilot concept illustration with sample programmes and statuses' },
+    screenshots: [{ src: '/images/projects/unipilot-home.jpg', alt: 'UniPilot’s Bengali dashboard with a Berlin skyline, application totals and a university or programme search field' }],
     priority: 4,
-    focus: 'Postgraduate applications',
+    focus: 'German master’s applications',
     title: 'UniPilot',
-    category: 'University Application Management Platform',
+    category: 'University application tracker',
     privacy: 'restricted',
-    liveUrl: 'https://unipilot-neon.vercel.app',
-    status: 'Personal project',
-    description: 'A personal workspace designed to organize international postgraduate applications, from programme comparisons to deadlines and admission decisions.',
+    liveUrl: uniPilotHomepage,
+    status: 'Live',
+    description: 'UniPilot brings master’s applications to German universities into one read-only dashboard. Applicants can see which programmes are awaiting evaluation and where decisions have arrived.',
     tech: [],
-    scope: ['Compare universities and postgraduate programmes in a single shortlist.', 'Organize application deadlines, document checklists and statement of purpose drafts.', 'Follow each application from preparation to an admission decision.'],
-    note: 'These are the intended workflows. The public view shows university and programme information. Account integrations and individual tracking features have not been independently verified.',
+    verifiedFeatures: [
+      'Search by university or programme name.',
+      'Filter applications by pending evaluations, offers or rejections.',
+      'See totals for all four views and a count of matching applications above the list.',
+      'Check each university, programme and submission status side by side.',
+      'Read the dashboard in Bangla while keeping programme names and status labels in English.',
+    ],
   },
   {
     id: 'gamehub',
@@ -175,8 +181,8 @@ export const researchProjects = [
 ];
 
 export function artworkFor(item) {
-  if (item.id === 'at-taysir' && item.privacy === 'restricted') {
-    return item.screenshots?.[0]?.src === '/images/projects/at-taysir-home.jpg' ? item.screenshots[0] : null;
+  if (item.privacy === 'restricted' && ['at-taysir', 'unipilot'].includes(item.id)) {
+    return item.screenshots?.[0]?.src === `/images/projects/${item.id}-home.jpg` ? item.screenshots[0] : null;
   }
   if (item.privacy !== 'public') return null;
   return item.screenshots?.[0] ?? item.artwork;
@@ -186,8 +192,8 @@ export function actionsFor(item) {
   if (item.id === 'at-taysir') {
     return item.privacy === 'restricted' && item.liveUrl === madrasaHomepage ? [{ label: 'Visit At-Taysir ↗', href: madrasaHomepage }] : [];
   }
-  if (item.id === 'unipilot' && item.privacy === 'restricted' && item.liveUrl) {
-    return [{ label: 'Visit UniPilot ↗', href: item.liveUrl }];
+  if (item.id === 'unipilot') {
+    return item.privacy === 'restricted' && item.liveUrl === uniPilotHomepage ? [{ label: 'Visit UniPilot ↗', href: uniPilotHomepage }] : [];
   }
   if (item.privacy !== 'public') return [];
   if (item.doi) return [{ label: 'Read Publication', href: 'https://doi.org/' + item.doi }];
