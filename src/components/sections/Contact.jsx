@@ -112,6 +112,18 @@ export default function Contact() {
       <div className="contact">
         <div className="invitation">
           <Reveal as="h2">{sectionHeadings.contact.title}</Reveal>
+          <Reveal className="flight" aria-hidden="true">
+            <svg viewBox="0 0 440 176" fill="none">
+              <path className="flight-line" d="M4 121C85 164 192 84 144 63C96 42 85 206 268 103" stroke="currentColor" strokeWidth="2" strokeDasharray="6 7"/>
+              <g className="plane">
+                <path fill="#ac3812" d="M229 68 419 13 292 145 281 95Z"/>
+                <path fill="#ff9156" d="M219 65 419 13 281 95Z"/>
+                <path fill="#702507" d="M292 145 307 103 349 118Z"/>
+                <path fill="#ed5a1a" d="M303 101 419 13 371 158Z"/>
+                <path stroke="#ffb680" strokeWidth="2" d="M219 65 419 13 303 101"/>
+              </g>
+            </svg>
+          </Reveal>
           <p className="muted">{contactContent.description}</p>
           <div className="soc">
             {contactContent.actions.map((action) => (

@@ -46,12 +46,8 @@ figcaption {font-size:13px;color:var(--muted);margin:8px 0 20px}
 #education .honors article {padding-left:27px;position:relative;border-top:0;border-left:1px solid var(--line);padding-top:0}
 .honors article::before {position:absolute;content:'';left:-6px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
 #education .honors h3 {font-size:clamp(22px,2vw,34px)}
-#cv .document {padding:clamp(20px,2.7vw,46px);background:var(--surface);border:1px solid var(--line);margin-top:14px}
 .file-label,footer div,footer nav {display:flex;align-items:center;gap:20px}
-.file-label svg {color:var(--accent);flex:none}
 .document .project-links button {padding:12px 18px;background:var(--accent);color:var(--accent-ink);border:0}
-#cv .document:last-child {background:transparent;border-inline:none;padding-inline:0}
-#cv .document:last-child h3 {font-size:21px}
 #contact .contact {grid-template-columns:39% 56%;gap:5%}
 #contact .contact h2 {font:500 clamp(42px,4.6vw,76px)/1.1 Georgia,serif;margin:0 0 20px;letter-spacing:-.045em}
 .contact-form {background:var(--surface);border-top:4px solid var(--accent);padding:clamp(18px,3vw,52px)}
@@ -80,8 +76,6 @@ footer nav {flex-wrap:wrap}
 }
 @media(max-width:600px){
   .file-label {gap:12px}
-  .file-label svg {width:30px}
-  #cv .document {padding:18px 12px}
   .document .project-links {gap:12px}
   .document .project-links button {padding:11px 9px}
   .document .project-links :is(a,button) {font-size:14px}

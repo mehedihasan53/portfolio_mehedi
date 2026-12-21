@@ -8,6 +8,7 @@ import './styles/editorial.css';
 import './styles/release.css';
 import './styles/forms.css';
 import './styles/refinements.css';
+import './styles/closing.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -1,0 +1,77 @@
+#cv .document {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  padding-block:clamp(22px,1.8vw,32px);
+}
+.document iframe {grid-column:1/-1}
+.document .project-links :is(a,button) {min-height:44px}
+.document .project-links button[aria-expanded=true] {background:var(--text);color:var(--bg)}
+.document .project-links button:hover {box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.file-label h3 {margin-bottom:6px;text-wrap:balance}
+.paper-model {
+  width:clamp(92px,9vw,126px);flex:none;perspective:660px;
+  display:grid;place-items:center;aspect-ratio:1;
+}
+.paper-leaves {
+  width:64%;aspect-ratio:88/112;position:relative;transform-style:preserve-3d;
+  transform:rotateX(24deg) rotateY(-24deg) rotateZ(-9deg);
+}
+.paper-leaves > * {
+  position:absolute;inset:0;width:100%;height:100%;border-radius:3px;
+  box-shadow:0 5px 12px #29180d26,0 0 0 1px #40200a12;
+  transform-origin:bottom left;
+}
+.paper-leaves i:first-child {background:#e7652e;transform:translateZ(-16px) rotate(-12deg)}
+.paper-leaves i:nth-child(2) {background:#f9c49e;transform:translateZ(-8px) rotate(-6deg)}
+.paper-model.cv .paper-leaves {transform:rotateX(20deg) rotateY(-16deg) rotateZ(9deg)}
+.paper-model.publication .paper-leaves {transform:rotateX(27deg) rotateY(18deg) rotateZ(-6deg)}
+.invitation {min-width:0}
+#contact .contact h2 {font-weight:650}
+.flight {max-width:430px;margin:0 0 24px;perspective:700px;color:var(--accent)}
+.flight svg {width:100%;display:block;overflow:visible}
+.plane {transform-box:fill-box;transform-origin:center;filter:drop-shadow(1px 10px 6px #61280724)}
+.contact-form {
+  position:relative;isolation:isolate;border:1px solid var(--line);border-top:3px solid var(--accent);
+  box-shadow:7px 8px 0 var(--bg),8px 9px 0 var(--line),14px 16px 0 var(--bg),15px 17px 0 var(--line);
+}
+.contact-form :is(input,textarea) {border-color:color-mix(in srgb,var(--muted) 80%,var(--bg))}
+.contact-form .contact-submit-button::after {content:"";width:16px;height:16px;margin-left:6px;background:currentColor;clip-path:polygon(0 35%,100% 0,76% 98%,48% 64%,83% 18%,38% 56%)}
+.contact-form[aria-busy=true] .contact-submit-button::after {content:none}
+@media(prefers-reduced-motion:no-preference) {
+  .document[data-revealed=true] .paper-leaves {animation:paper-arrival .78s var(--ease)}
+  .paper-leaves svg,.paper-leaves i {transition:transform .48s var(--ease)}
+  .document:is(:hover,:focus-within,:has([aria-expanded=true])) .paper-leaves svg {transform:translateZ(24px) rotate(8deg)}
+  .document:is(:hover,:focus-within,:has([aria-expanded=true])) .paper-leaves i:first-child {transform:translateZ(-16px) rotate(-18deg)}
+  .flight[data-revealed=true] .plane {animation:folded-flight 1.15s var(--ease)}
+  .flight[data-revealed=true] .flight-line {animation:flight-trail 1s ease-out}
+  .flight svg {transition:transform .6s var(--ease)}
+  .contact:has(.contact-form:focus-within) .flight svg {transform:rotateY(-12deg) rotateZ(-4deg) translateY(-4%)}
+}
+@keyframes paper-arrival {from {transform:rotateX(60deg) rotateY(-35deg) rotateZ(-24deg)}}
+@keyframes folded-flight {from {opacity:0;transform:translate(-82px,36px) rotate(16deg) scale(.76)}}
+@keyframes flight-trail {from {stroke-dashoffset:104;opacity:0}}
+@media(min-width:961px) and (max-width:1200px) {
+  .invitation .soc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .invitation .soc .btn.p {grid-column:1/-1}
+}
+@media(max-width:960px) {
+  .invitation {display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center}
+  .flight {grid-column:2;grid-row:1/3;margin:0}
+  .invitation :is(.soc,[role=status]) {grid-column:1/-1}
+  #contact .contact-form {max-width:none}
+}
+@media(max-width:810px) {
+  #cv .document {grid-template-columns:1fr;gap:14px}
+  .document .project-links {padding-left:112px}
+}
+@media(max-width:600px) {
+  .paper-model {width:72px}
+  .document .project-links {padding:0;justify-content:space-between}
+  .file-label .muted {font-size:14px;line-height:1.45;display:block}
+  #contact .contact h2 {font-size:clamp(30px,8.6vw,44px);margin:0}
+  .invitation {row-gap:14px}
+  .invitation p {grid-column:1/-1;margin:0}
+  .flight {grid-row:1}
+  .invitation .soc {margin:0}
+  .contact-form {box-shadow:5px 6px 0 var(--bg),6px 7px 0 var(--line)}
+}
