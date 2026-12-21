@@ -5,7 +5,7 @@
 .nav .logo img{width:49px;height:auto}
 h2,h3,.stat b,.timeline strong,#contact .contact h2,#education .qualifications article:first-child h3{font-family:var(--serif)}
 h2{font-weight:670;letter-spacing:-.045em}
-.hero.engineered{grid-template-columns:55% 45%;min-height:min(70svh,850px);padding-block:clamp(28px,4svh,60px) clamp(42px,6svh,84px)}
+.hero.engineered{grid-template-columns:55% 45%;min-height:min(70svh,65vw,850px);padding-block:clamp(28px,4svh,60px) clamp(42px,6svh,84px)}
 .signature{animation:none;z-index:1}
 .signature .location{font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .location::before{content:'';width:34px;height:2px;background:var(--accent)}
@@ -103,11 +103,17 @@ h2{font-weight:670;letter-spacing:-.045em}
   .identity .lead{font-size:14px}
   .gallery-index .forms{width:68px}
 }
-@media(max-height:480px) and (orientation:landscape){
-  .gallery-index{top:76px}
+@media(max-height:540px) and (orientation:landscape){
+  .gallery-index{top:calc(var(--bar-height) + env(safe-area-inset-top,0px))}
   .gallery-index .forms{max-width:42svh}
-  .hero.engineered{grid-template-columns:56% 44%;grid-template-rows:auto auto;column-gap:0}
-  .hero.engineered .portrait-stage{grid-area:1/2/3/3;min-width:0;width:59%}
+  .hero.engineered{grid-template-columns:56% 44%;grid-template-rows:auto auto;gap:8px 0;padding-block:10px 14px;min-height:calc(100svh - var(--bar-height) - env(safe-area-inset-top,0px))}
+  .hero.engineered .portrait-stage{grid-area:1/2/3/3;min-width:0;width:min(59%,50svh);margin:auto}
   .hero.engineered .identity{grid-area:2/1}
-  .hero.engineered .signature h1{font-size:6.8vw}
+  .hero.engineered .signature h1{font-size:min(5.2vw,10svh);margin-bottom:0}
+  .hero.engineered .signature h1 span{display:inline}
+  .signature .location{font-size:12px;margin-bottom:5px}
+  .identity .role{font-size:clamp(18px,5svh,24px)}
+  .identity .lead{font-size:14px;margin-block:6px 10px;line-height:1.35}
+  .identity .cta{margin-top:0}
+  .identity .btn{min-height:44px;padding-block:8px}
 }

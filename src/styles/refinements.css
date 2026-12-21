@@ -54,10 +54,17 @@ footer img[src="/favicon.svg"] {width:42px;height:auto}
 @keyframes unfold {from {transform:rotateX(68deg) rotateZ(-12deg)}}
 @keyframes scan-in {from {clip-path:inset(0 94% 0 0)} to {clip-path:inset(0)}}
 @media(max-width:960px) {
-  .skill-intro {position:static;display:flex;align-items:center;justify-content:space-between}
+  .skill-intro {display:flex;align-items:center;justify-content:space-between;top:calc(var(--bar-height) + env(safe-area-inset-top,0px));z-index:2;background:var(--bg);padding-block:10px}
+  .expertise button {scroll-margin-top:130px}
   #skills .skill-intro h2 {margin:0;max-width:65%}
   .skill-stack {width:min(16vw,102px);margin:0 8% 0 0;flex:none}
   .skill-stack span {border-width:1px}
+}
+@media(max-height:540px) and (max-width:960px) {
+  #skills .skill-intro h2 {font-size:clamp(20px,4vw,30px)}
+  .skill-stack {width:48px}
+  .skill-intro {padding-block:5px}
+  .expertise button {scroll-margin-top:65px}
 }
 @media(max-width:420px) {
   .nav .logo {gap:5px}
