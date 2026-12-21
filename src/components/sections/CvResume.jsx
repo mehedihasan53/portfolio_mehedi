@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { links } from '../../data/links.js';
 import { researchProjects } from '../../data/projects.js';
 import Reveal from '../ui/Reveal.jsx';
@@ -38,6 +38,14 @@ function Paper({ kind }) {
 
 export default function CvResume() {
   const [selected, setSelected] = useState(null);
+  const preview = useRef(null);
+  useEffect(() => {
+    if (!selected) return;
+    const frame = requestAnimationFrame(() => {
+      preview.current?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selected]);
   return (
     <section id="cv">
       <Reveal as="h2">Resume and documents</Reveal>
@@ -54,8 +62,10 @@ export default function CvResume() {
             <a href={file.download} aria-label={'Download ' + title}>Download ↓</a>
           </div>
           {selected === file && (
-            <iframe title={title + ' PDF preview'} src={file.view.replace('/view?usp=sharing', '/preview')}
-              referrerPolicy="no-referrer" />
+            <div className="pdf-preview" ref={preview}>
+              <iframe title={title + ' PDF preview'} src={file.view.replace('/view?usp=sharing', '/preview')}
+                referrerPolicy="no-referrer" />
+            </div>
           )}
         </Reveal>
       ))}

@@ -88,7 +88,6 @@ body:has(.study[open]) { overflow:hidden; }
 #education article,.document { border-top:1px solid var(--line);padding:26px 0; }
 #education .tag { display:block;margin-bottom:12px; }
 .document { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px; }
-.document iframe { width:100%;height:min(72svh,860px);border:1px solid var(--line); }
 #contact .contact { display:grid;grid-template-columns:45% 49%;gap:6%;text-align:left;padding:0; }
 #contact h2 { font-size:clamp(60px,8.5vw,150px);letter-spacing:-.08em; }
 .invitation .soc { justify-content:start;gap:8px; }
