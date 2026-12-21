@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { contactParams } from '../../data/contactParams.js';
 import { contactContent, sectionHeadings, labels } from '../../data/siteContent.js';
 import Button from '../ui/Button.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -92,14 +93,7 @@ export default function Contact() {
       await emailjs.send(
         serviceId,
         templateId,
-        {
-          from_name: formValues.name.trim(),
-          from_email: formValues.email.trim(),
-          reply_to: formValues.email.trim(),
-          to_email: recipient,
-          subject: formValues.subject.trim(),
-          message: formValues.message.trim(),
-        },
+        contactParams(formValues, recipient),
         { publicKey },
       );
       setFormValues(initialFormValues);

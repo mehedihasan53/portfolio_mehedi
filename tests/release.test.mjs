@@ -1,10 +1,23 @@
 import test from 'node:test';
+import { contactParams } from '../src/data/contactParams.js';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { actionsFor, artworkFor, featuredProjects, researchProjects } from '../src/data/projects.js';
 
 const read = file => readFileSync(file, 'utf8');
 const domain = 'https://mehedi-hasan-emon.netlify.app/';
+
+test('EmailJS contact fields populate the live template and preserve reply details', () => {
+  const params = contactParams({
+    name: ' Test Visitor ', email: ' visitor@example.org ', subject: ' Hello ', message: ' পরীক্ষা ',
+  }, 'owner@example.org');
+  assert.equal(params.name, 'Test Visitor');
+  assert.equal(params.title, 'Hello');
+  assert.equal(params.email, 'visitor@example.org');
+  assert.equal(params.reply_to, params.email);
+  assert.equal(params.to_email, 'owner@example.org');
+  assert.equal(params.message, 'পরীক্ষা\n\nContact email: visitor@example.org');
+});
 
 test('selection, ordering and public evidence', () => {
   assert.deepEqual(featuredProjects.map(p => p.id), [
