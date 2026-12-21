@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" font-family="Arial,sans-serif" fill="#193f34">
+  <rect width="800" height="480" fill="#f2f5ee"/>
+  <rect width="800" height="88" fill="#214d40"/>
+  <path d="M32 37l30-14 30 14-30 14zm10 10v14q20 13 40 0V47L62 57" fill="#dfeba4"/>
+  <text x="106" y="58" font-size="42" font-weight="bold" fill="white">UniPilot</text>
+  <text x="625" y="54" font-size="23" fill="#dfeba4" letter-spacing="3">DEMO</text>
+  <text x="38" y="161" font-family="Georgia,serif" font-size="46">Master’s applications</text>
+  <g fill="#fff" stroke="#d2dfd3" stroke-width="2">
+    <rect x="36" y="196" width="728" height="74" rx="16"/>
+    <rect x="36" y="282" width="728" height="74" rx="16"/>
+    <rect x="36" y="368" width="728" height="74" rx="16"/>
+  </g>
+  <g font-size="30">
+    <text x="108" y="243">Computer Science</text>
+    <text x="108" y="329">Software Engineering</text>
+    <text x="108" y="415">Data Science</text>
+  </g>
+  <g fill="#549179"><circle cx="72" cy="232" r="10"/><circle cx="72" cy="318" r="10" fill="#cd985c"/><circle cx="72" cy="404" r="10"/></g>
+  <g fill="#dceedd"><rect x="540" y="210" width="200" height="46" rx="23"/><rect x="540" y="296" width="200" height="46" rx="23" fill="#ffebce"/><rect x="540" y="382" width="200" height="46" rx="23"/></g>
+  <g font-size="24" text-anchor="middle"><text x="640" y="242">Shortlisted</text><text x="640" y="328">Draft</text><text x="640" y="414">Shortlisted</text></g>
+</svg>

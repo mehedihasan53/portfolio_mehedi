@@ -13,16 +13,15 @@ export const links = {
 };
 
 export const navigation = {
-  brand: 'mehedi',
-  brandDot: '.',
+  brand: 'Mehedi',
   sections: [
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Education', href: '#education' },
-    { label: 'Research', href: '#research' },
     { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Research', href: '#research' },
+    { label: 'Education', href: '#education' },
     { label: 'CV', href: '#cv' },
   ],
-  hireMe: { label: 'Hire me', href: '#contact' },
+  hireMe: { label: 'Contact', href: '#contact' },
 };

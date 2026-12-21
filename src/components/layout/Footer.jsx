@@ -1,5 +1,10 @@
-import { footerText } from '../../data/siteContent.js';
+import { links } from '../../data/links.js';
 
 export default function Footer() {
-  return <footer>{footerText}</footer>;
+  return (
+    <footer>
+      <div><img src="/favicon.svg" width="32" height="32" alt="" />© {new Date().getFullYear()} Mehedi Hasan Emon</div>
+      <nav aria-label="Footer"><a href={links.github}>GitHub ↗</a><a href={links.linkedIn}>LinkedIn ↗</a><a href="#top">Back to top ↑</a></nav>
+    </footer>
+  );
 }

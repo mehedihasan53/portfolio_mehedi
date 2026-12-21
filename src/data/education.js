@@ -3,13 +3,13 @@ const education = {
   title: 'Where I’ve learned.',
   entries: [
     {
-      label: 'Bachelor’s degree · Graduate',
+      label: 'BSc degree · Completed',
       title: 'BSc in Computer Science and Engineering',
       details: 'City University, Bangladesh · Major: Software Engineering · CGPA 3.10 / 4.00 · Batch 58-A · Graduated Fall 2025',
       description: 'Comprehensive study in software development, algorithms, data structures, system design and computer science fundamentals. It built the analytical, problem-solving habits that shape how I approach every build.',
       areasTitle: 'Key areas of study',
       areas: ['Software Development', 'Data Structures', 'Algorithms', 'System Design', 'Database Management', 'Web Technologies'],
-      additional: 'Earlier: HSC (Science) 2020 · SSC 2018 · JSC 2016',
+      additional: 'Earlier education: HSC (Science) 2020 · SSC 2018 · JSC 2016',
     },
     {
       label: 'Professional training · Completed',

@@ -1,33 +1,24 @@
 import education from '../../data/education.js';
-import Card from '../ui/Card.jsx';
-import Chip from '../ui/Chip.jsx';
-import SectionHeading from '../ui/SectionHeading.jsx';
+import experience from '../../data/experience.js';
+import { researchProjects } from '../../data/projects.js';
+import Reveal from '../ui/Reveal.jsx';
 
 export default function Education() {
+  const [paper] = researchProjects;
   return (
     <section id="education">
-      <SectionHeading eyebrow={education.eyebrow} title={education.title} />
-      <div className="edu">
-        {education.entries.map((entry) => (
-          <Card className="big" key={entry.title}>
-            <span className="lvl">{entry.label}</span>
-            <h3 style={entry.areasTitle ? { fontSize: 24, marginTop: 10 } : { marginTop: 10 }}>{entry.title}</h3>
-            <div className="muted sm">{entry.details}</div>
-            <p className="muted sm" style={{ margin: entry.areasTitle ? '12px 0 0' : '10px 0 0', ...(entry.areasTitle ? { maxWidth: 720 } : {}) }}>
-              {entry.description}
-            </p>
-            {entry.areasTitle && (
-              <>
-                <div className="eyebrow" style={{ marginTop: 18, color: 'var(--pop)' }}>{entry.areasTitle}</div>
-                <div className="chips">{entry.areas.map((area) => <Chip key={area}>{area}</Chip>)}</div>
-                <div className="muted sm" style={{ marginTop: 16 }}>{entry.additional}</div>
-              </>
-            )}
-            {!entry.areasTitle && (
-              <div className="chips">{entry.areas.map((area) => <Chip key={area}>{area}</Chip>)}</div>
-            )}
-          </Card>
-        ))}
+      <Reveal as="h2">Education and achievements</Reveal>
+      <div className="spread">
+        <div className="qualifications">{education.entries.map(item => (
+          <article key={item.title}>
+            <span className="tag">{item.label}</span><h3>{item.title}</h3><p>{item.details}</p>
+            <details><summary>Coursework</summary><p>{item.description}</p><p>{item.areas.join(' · ')}</p>{item.additional && <p>{item.additional}</p>}</details>
+          </article>
+        ))}</div>
+        <div className="honors">
+          <article><span className="tag">{paper.year} · Publication</span><h3><a href="#research">{paper.journalName} ↗</a></h3><p>{paper.title}</p></article>
+          {experience.awards.map(item => <article key={item.title}><span className="tag">{item.label}</span><span className="tag">{item.label}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}
+        </div>
       </div>
     </section>
   );

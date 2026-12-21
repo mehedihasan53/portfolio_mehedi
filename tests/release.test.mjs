@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { actionsFor, artworkFor, featuredProjects, researchProjects } from '../src/data/projects.js';
+
+const read = file => readFileSync(file, 'utf8');
+const domain = 'https://mehedi-hasan-emon.netlify.app/';
+
+test('selection, ordering and public evidence', () => {
+  assert.deepEqual(featuredProjects.map(p => p.id), [
+    'bloodconnect', 'pawmart', 'at-taysir', 'unipilot', 'gamehub', 'accident-alert',
+  ]);
+  assert.deepEqual(featuredProjects.map(p => p.priority), [1, 2, 3, 4, 5, 6]);
+  assert.equal(new Set(featuredProjects.map(p => p.slug)).size, featuredProjects.length);
+  for (const item of featuredProjects) {
+    for (const action of actionsFor(item)) assert.equal(new URL(action.href).protocol, 'https:');
+    if (item.study) {
+      assert.ok(item.caseStudyAvailable && item.repositoryUrl && item.liveUrl);
+      assert.ok(existsSync('dist' + artworkFor(item).src));
+    }
+  }
+});
+
+test('private and restricted records fail closed', () => {
+  const [, , school, pilot] = featuredProjects;
+  assert.equal(school.privacy, 'private');
+  assert.deepEqual(actionsFor({ ...school, liveUrl: 'https://example.org' }), []);
+  for (const item of [school, pilot]) {
+    assert.equal(artworkFor(item), null);
+    assert.equal(item.screenshots.length, 0);
+    assert.equal(item.repositoryUrl, null);
+    assert.equal(item.study, undefined);
+  }
+  assert.equal(school.liveUrl, null);
+  assert.deepEqual(actionsFor(pilot).map(a => a.href), ['https://unipilot-neon.vercel.app']);
+});
+
+test('SEO and publication data agree with the production build', () => {
+  const html = read('dist/index.html');
+  const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];
+  const [person, article] = graph;
+  assert.equal(person.url, domain);
+  assert.equal(article.identifier, researchProjects[0].doi);
+  assert.equal(article.headline, researchProjects[0].title);
+  assert.deepEqual(article.author.map(a => a.name ?? person.name), researchProjects[0].authors);
+  assert.ok(html.includes('rel="canonical" href="' + domain + '"'));
+  assert.ok(read('dist/robots.txt').includes(domain + 'sitemap.xml'));
+  assert.ok(read('dist/sitemap.xml').includes('<loc>' + domain + '</loc>'));
+  for (const file of ['favicon.svg','og-image.jpg']) assert.ok(existsSync('dist/' + file));
+});
+
+test('published files exclude preview code, private repository links and secret patterns', () => {
+  for (const file of readdirSync('dist', { recursive: true })) {
+    assert.doesNotMatch(file, /design-preview|\.env|\.map$/i);
+    if (!/\.(js|html|css|xml|svg)$/.test(file)) continue;
+    const content = read('dist/' + file);
+    assert.ok(!/design-preview|github\.com\/mehedihasan53\/unipilot|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36}|sk_live_[a-zA-Z0-9]{16}/i.test(content), file);
+  }
+});

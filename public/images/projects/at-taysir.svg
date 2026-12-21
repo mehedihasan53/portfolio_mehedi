@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 510">
+<rect width="816" height="510" fill="#103f38"/>
+<g stroke="#b99553" fill="none" stroke-width="2">
+<path d="M55 464V214Q55 85 212 40Q369 85 369 214V464Z"/>
+<path d="M70 449V214Q70 98 212 56Q354 98 354 214V449Z"/>
+<g transform="translate(212 245)" stroke-width="3"><path id="star" d="M0-125 88 88-125 0 88-88 0 125-88-88 125 0-88 88Z"/><use href="#star" transform="rotate(22.5)"/><circle r="125"/><circle r="55"/></g>
+</g>
+<g fill="#fff2cf" font-family="Georgia,serif"><text x="410" y="220" font-size="78">At-Taysir</text><text x="415" y="279" font-size="37">Hifz Madrasa</text></g>
+<path stroke="#b99553" d="M416 314H740"/><text x="416" y="358" font-family="monospace" font-size="21" fill="#efce91" letter-spacing="3">MANAGEMENT SYSTEM</text></svg>

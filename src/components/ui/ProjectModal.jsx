@@ -1,15 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { links } from '../../data/links.js';
+import { actionsFor, artworkFor } from '../../data/projects.js';
 import { labels } from '../../data/siteContent.js';
 import Button from './Button.jsx';
 import Chip from './Chip.jsx';
 import ProjectArtwork from './ProjectArtwork.jsx';
-
-const categoryLabels = {
-  web: labels.webApp,
-  hardware: labels.hardware,
-  research: labels.research,
-};
 
 export default function ProjectModal({ project, onClose }) {
   const dialogRef = useRef(null);
@@ -20,6 +14,7 @@ export default function ProjectModal({ project, onClose }) {
     const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement;
     dialog.showModal();
+    dialog.scrollTop = 0;
     closeButtonRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
@@ -27,18 +22,21 @@ export default function ProjectModal({ project, onClose }) {
     };
   }, [project]);
 
-  const isGitHubProfile = project?.codeLink === links.github;
+  const actions = project ? actionsFor(project) : [];
 
   return (
     <dialog
+      className="study"
       ref={dialogRef}
       aria-label={labels.projectDetails}
       aria-labelledby={project ? `dialog-title-${project.id}` : undefined}
       data-lenis-prevent
-      onCancel={onClose}
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialogRef.current?.close();
+      onCancel={event => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       {project && (
@@ -47,50 +45,63 @@ export default function ProjectModal({ project, onClose }) {
             className="tg x"
             aria-label={labels.closeProject}
             ref={closeButtonRef}
-            onClick={() => dialogRef.current?.close()}
+            onClick={onClose}
           >
             {labels.closeIcon}
           </Button>
-          <ProjectArtwork project={project} />
-          <div className="in">
-            <span className="tag">{project.year ? `[${project.year}]` : categoryLabels[project.category]}</span>
+          {project.illustration ? (
+            <figure>
+              <img className="art" alt={project.illustration.alt} src={project.illustration.src} />
+              <figcaption>{project.id === 'unipilot' ? 'Concept illustration with sample data' : 'Illustrative hardware · Original prototype photo unavailable'}</figcaption>
+            </figure>
+          ) : <ProjectArtwork project={project} />}
+          <div className="in" style={artworkFor(project) ? undefined : { paddingTop: 62 }}>
+            <span className="tag">{project.journalName ?? project.category}</span>
+            {project.status && <p className="sm">{project.status}</p>}
             <h3 id={`dialog-title-${project.id}`} style={{ fontSize: 28, margin: '6px 0 8px' }}>{project.title}</h3>
             <p className="muted" style={{ margin: 0 }}>{project.description}</p>
-            {project.authors && (
-              <div className="muted sm" style={{ margin: '14px 0 18px' }}>
-                <p style={{ margin: '0 0 8px' }}><strong>Authors:</strong> {project.authors.join('; ')}</p>
-                <p style={{ margin: '0 0 8px' }}><strong>Journal Name:</strong> {project.journalName}</p>
-                <p style={{ margin: '0 0 8px' }}><strong>Volume, Issue and Pages:</strong> {project.volumeIssuePages}</p>
-                <p style={{ margin: '0 0 8px' }}><strong>Publisher:</strong> {project.publisher}</p>
-                <p style={{ margin: 0 }}><strong>Publication Status:</strong> {project.publicationStatus}</p>
-              </div>
+            {project.note && <p>{project.note}</p>}
+            {project.study && (
+              <dl className="study-notes">
+                {Object.entries({
+                  Problem: project.study.problem,
+                  Solution: project.study.solution,
+                  'My contribution': project.study.contribution,
+                  'Engineering challenge': project.study.challenge,
+                }).map(([label, copy]) => <div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}
+              </dl>
             )}
-            {project.features?.length > 0 && (
-              <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            {project.verifiedFeatures?.length > 0 && <h4>Key features</h4>}
+            {project.verifiedFeatures?.length > 0 && (
+              <ul>{project.verifiedFeatures.map((feature) => <li key={feature}>{feature}</li>)}</ul>
             )}
+            {project.plannedFeatures?.length > 0 && (
+              <>
+                <h4>Planned modules</h4>
+                <ul>{project.plannedFeatures.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              </>
+            )}
+            {project.scope && (
+              <>
+                <h4>Design scope</h4>
+                <ul>{project.scope.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              </>
+            )}
+            {project.tech?.length > 0 && <h4>Technology</h4>}
             {project.tech?.length > 0 && (
               <div className="chips" style={{ margin: '0 0 20px' }}>
                 {project.tech.map((item) => <Chip key={item}>{item}</Chip>)}
               </div>
             )}
-            <div className="cta" style={{ margin: 0 }}>
-              {project.note ? (
-                <span className="muted sm">{project.note}</span>
-              ) : (
-                <>
-                  {project.liveLink && (
-                    <Button href={project.liveLink} primary target="_blank" rel="noopener noreferrer">
-                      {labels.liveDemoText}
-                    </Button>
-                  )}
-                  {project.codeLink && (
-                    <Button href={project.codeLink} primary={!project.liveLink} target="_blank" rel="noopener noreferrer">
-                      {isGitHubProfile ? labels.githubProfileText : labels.sourceCodeText}
-                    </Button>
-                  )}
-                </>
-              )}
-            </div>
+            {actions.length > 0 && (
+              <div className="cta" style={{ margin: 0 }}>
+                {actions.map(({ href, label }, index) => (
+                  <Button key={href} href={href} primary={index === 0} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </Button>
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}

@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import SmoothScroll from './components/layout/SmoothScroll.jsx';
 import './styles/globals.css';
+import './styles/engineered.css';
+import './styles/editorial.css';
+import './styles/release.css';
+import './styles/forms.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

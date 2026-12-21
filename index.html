@@ -3,22 +3,105 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Mehedi Hasan Emon — Frontend &amp; MERN Developer</title>
-    <meta name="description" content="MERN stack developer building clean, modern web applications. React front ends, Node.js and MongoDB back ends. View projects, experience and resume.">
-    <meta name="theme-color" content="#EDEFE9">
+    <title>Mehedi Hasan Emon — Software Engineer and Full-Stack Web Developer</title>
+    <meta name="description" content="Mehedi Hasan Emon builds full-stack web applications with React, Node.js, and MongoDB. Explore selected projects, professional experience and AI research.">
+    <meta name="theme-color" content="#F3F0E8">
+    <link rel="preload" as="image" href="/src/assets/images/avatar.jpg" fetchpriority="high">
+    <link rel="canonical" href="https://mehedi-hasan-emon.netlify.app/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mehedi Hasan Emon">
-    <meta property="og:title" content="Mehedi Hasan Emon — MERN Developer">
-    <meta property="og:description" content="Clean, modern web applications. React, Node.js and MongoDB. View projects, experience and resume.">
+    <meta property="og:title" content="Mehedi Hasan Emon — Software Engineer and Full-Stack Web Developer">
+    <meta property="og:description" content="Full-stack web applications with React, Node.js, and MongoDB. Explore projects, experience and AI research.">
     <meta property="og:url" content="https://mehedi-hasan-emon.netlify.app/">
     <meta property="og:image" content="https://mehedi-hasan-emon.netlify.app/og-image.jpg">
+    <meta property="og:image:alt" content="Portfolio of Mehedi Hasan Emon, Software Engineer">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mehedi Hasan Emon — MERN Developer">
-    <meta name="twitter:description" content="Clean, modern web applications. React, Node.js and MongoDB.">
+    <meta name="twitter:title" content="Mehedi Hasan Emon — Software Engineer and Full-Stack Web Developer">
+    <meta name="twitter:description" content="Full-stack web applications with React, Node.js, and MongoDB. Explore projects, experience and AI research.">
     <meta name="twitter:image" content="https://mehedi-hasan-emon.netlify.app/og-image.jpg">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
+    <meta name="twitter:image:alt" content="Portfolio of Mehedi Hasan Emon, Software Engineer">
+    <script>
+      (function () {
+        var savedTheme = null;
+        try {
+          savedTheme = window.localStorage.getItem('theme-pref');
+        } catch {
+          savedTheme = null;
+        }
+        var theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute(
+          'content',
+          theme === 'dark' ? '#101112' : '#F3F0E8'
+        );
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Mehedi Hasan Emon",
+            "url": "https://mehedi-hasan-emon.netlify.app/",
+            "jobTitle": "Software Engineer",
+            "sameAs": [
+              "https://github.com/mehedihasan53",
+              "https://www.linkedin.com/in/mehedi-hasan-x3/"
+            ],
+            "@id": "https://mehedi-hasan-emon.netlify.app/#person",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "City University, Bangladesh"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.4236/ojrad.2026.164021",
+            "url": "https://doi.org/10.4236/ojrad.2026.164021",
+            "identifier": "10.4236/ojrad.2026.164021",
+            "headline": "Explainable Deep Learning-Based Super-Resolution for Multi-Organ Ultrasound Image Enhancement",
+            "datePublished": "2026",
+            "pageStart": "197",
+            "pageEnd": "220",
+            "author": [
+              {
+                "@type": "Person",
+                "name": "Md. Sajib Miah"
+              },
+              {
+                "@id": "https://mehedi-hasan-emon.netlify.app/#person"
+              },
+              {
+                "@type": "Person",
+                "name": "Rakibul Hasan"
+              },
+              {
+                "@type": "Person",
+                "name": "Sraboni Ghosh Joya"
+              }
+            ],
+            "isPartOf": {
+              "@type": "PublicationIssue",
+              "issueNumber": "4",
+              "isPartOf": {
+                "@type": "PublicationVolume",
+                "volumeNumber": "16",
+                "isPartOf": {
+                  "@type": "Periodical",
+                  "name": "Open Journal of Radiology"
+                }
+              }
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

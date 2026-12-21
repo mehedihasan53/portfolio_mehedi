@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="350" font-family="Arial,sans-serif">
+  <rect width="460" height="350" fill="#fffaed"/>
+  <text x="26" y="49" letter-spacing="5" font-size="26" fill="#875231">RESEARCH</text>
+  <text x="24" y="105" font-size="48" font-family="Georgia,serif" fill="#214d40">Ultrasound</text>
+  <rect x="24" y="132" width="412" height="192" rx="16" fill="#1c3733"/>
+  <g fill="none" stroke="#a9dbc0" stroke-width="6">
+    <path d="M197 177q33 24 66 0M181 194q49 36 98 0M165 211q65 48 130 0M149 228q81 60 162 0M133 245q97 72 194 0M117 262q113 84 226 0"/>
+    <path stroke="#f3be89" d="M64 239h58l16-29 27 62 25-41 32 6 35-27 20 26h36l13-18 10 21h60"/>
+  </g>
+</svg>

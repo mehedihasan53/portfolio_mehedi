@@ -1,14 +1,25 @@
-import { useEffect, useState } from 'react';
-import { labels } from '../../data/siteContent.js';
+import { useEffect, useRef } from 'react';
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(null);
 
   useEffect(() => {
     function updateProgress() {
-      const page = document.documentElement;
-      const denominator = page.scrollHeight - page.clientHeight || 1;
-      setProgress((page.scrollTop / denominator) * 100);
+      if (updateProgress.frame) return;
+
+      updateProgress.frame = window.requestAnimationFrame(() => {
+        updateProgress.frame = 0;
+        const page = document.documentElement;
+        const scrollableHeight = page.scrollHeight - page.clientHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(1, Math.max(0, page.scrollTop / scrollableHeight))
+          : 0;
+        const bar = progressRef.current;
+
+        if (bar) {
+          bar.style.transform = `scaleX(${progress})`;
+        }
+      });
     }
 
     updateProgress();
@@ -17,18 +28,15 @@ export default function ScrollProgress() {
     return () => {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
+      if (updateProgress.frame) window.cancelAnimationFrame(updateProgress.frame);
     };
   }, []);
 
   return (
     <div
+      ref={progressRef}
       id="bar"
-      role="progressbar"
-      aria-label={labels.scrollProgress}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(progress)}
-      style={{ width: `${progress}%` }}
+      aria-hidden="true"
     />
   );
 }

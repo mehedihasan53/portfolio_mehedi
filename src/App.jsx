@@ -15,17 +15,17 @@ import { labels } from './data/siteContent.js';
 export default function App() {
   return (
     <>
-      <a className="skip" href="#about">{labels.skipToContent}</a>
+      <a className="skip" href="#top">{labels.skipToContent}</a>
       <ScrollProgress />
       <Navbar />
-      <main className="wrap" id="top">
+      <main className="wrap" id="top" tabIndex="-1">
         <Hero />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Education />
-        <Research />
         <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Research />
+        <Education />
         <CvResume />
         <Contact />
       </main>

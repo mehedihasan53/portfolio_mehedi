@@ -1,41 +1,17 @@
-import { aboutContent } from '../../data/siteContent.js';
-import Card from '../ui/Card.jsx';
-import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 
 export default function About() {
   return (
-    <section id="about">
-      <SectionHeading eyebrow={aboutContent.eyebrow} title={aboutContent.title} />
-      <div className="two">
-        <Card>
-          <h3>{aboutContent.journey.title}</h3>
-          {aboutContent.journey.paragraphs.map((paragraph, index) => (
-            <p
-              className={`${index > 0 ? 'muted ' : ''}sm`}
-              style={{ margin: index === 0 ? '8px 0 10px' : index === 1 ? '0 0 10px' : 0 }}
-              key={paragraph}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </Card>
-        <div style={{ display: 'grid', gap: 18 }}>
-          {aboutContent.highlights.map((highlight) => (
-            <Card key={highlight.title}>
-              <h3>{highlight.title}</h3>
-              <p className="muted sm" style={{ margin: '8px 0 0' }}>{highlight.description}</p>
-            </Card>
-          ))}
-        </div>
+    <section id="about" className="spread">
+      <div>
+        <h2>About me</h2>
+        <Reveal as="p" className="statement">I’m a software engineer from Bangladesh. I build web applications and study how AI can improve medical images.</Reveal>
       </div>
-      <div className="pill3">
-        {aboutContent.values.map((value) => (
-          <Card key={value.title}>
-            <div className="ic">{value.icon}</div>
-            <h3>{value.title}</h3>
-            <p className="muted sm" style={{ margin: 0 }}>{value.description}</p>
-          </Card>
-        ))}
+      <div>
+        <p>I studied Computer Science and Engineering at City University, where I majored in software engineering. Competitive programming taught me to break a problem into smaller steps. I put that into practice in C++ at the 2024 ICPC Asia Dhaka Preliminary Contest.</p>
+        <p>At Digitex Crew, I built reusable React components for education and e-commerce, connected them to REST APIs and worked on testing and deployment.</p>
+        <p>My full-stack projects use Node.js, Express and MongoDB. In my research, I worked with three co-authors to compare five deep learning models for ultrasound enhancement and examine how they reconstruct detail.</p>
+        <a className="text-link" href="#research">Read about my research ↓</a>
       </div>
     </section>
   );

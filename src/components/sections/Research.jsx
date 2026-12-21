@@ -1,25 +1,59 @@
-import projects from '../../data/projects.js';
-import { sectionHeadings } from '../../data/siteContent.js';
-import useProjectModal from '../../hooks/useProjectModal.js';
-import ProjectCard from '../ui/ProjectCard.jsx';
-import ProjectModal from '../ui/ProjectModal.jsx';
-import SectionHeading from '../ui/SectionHeading.jsx';
+import { useState } from 'react';
+import { researchProjects } from '../../data/projects.js';
+import Reveal from '../ui/Reveal.jsx';
+
+const models = [
+  ['EDSR', 'A residual convolutional network for single-image super-resolution.', '1707.02921'],
+  ['RCAN', 'Channel attention changes how strongly the network weights different feature channels.', '1807.02758'],
+  ['ESRGAN', 'An adversarial model that uses residual dense blocks to reconstruct fine textures.', '1809.00219'],
+  ['Real-ESRGAN', 'An extension trained on simulated combinations of blur, noise and compression.', '2107.10833'],
+  ['SwinIR', 'A transformer that shares information across shifted windows of an image.', '2108.10257'],
+];
 
 export default function Research() {
-  const { project, openProject, closeProject } = useProjectModal();
-  const researchProjects = projects.filter((item) => item.category === 'research');
-
+  const [paper] = researchProjects;
+  const [feedback, setFeedback] = useState('');
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(paper.doi);
+      setFeedback('DOI copied.');
+    } catch {
+      setFeedback('Select the DOI above and copy it manually.');
+    }
+  }
   return (
-    <>
-      <section id="research">
-        <SectionHeading {...sectionHeadings.research} />
-        <div className="projects" id="rgrid" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
-          {researchProjects.map((item) => (
-            <ProjectCard key={item.id} project={item} onSelect={openProject} />
+    <section id="research">
+      <h2>Research and publication</h2>
+      <div className="journal">{paper.journalName} · {paper.volumeIssuePages}</div>
+      <Reveal as="h3">{paper.title}</Reveal>
+      <p className="authors">{paper.authors.join(' · ')}</p>
+      <div className="spread">
+        <div>
+          <h4>Research objective</h4>
+          <p>How do five super-resolution models reconstruct detail in ultrasound images of the breast, liver, kidney, carotid and thyroid? We compared image quality and examined which parts of an input influenced the reconstruction.</p>
+          <h4>Evaluation and explainability</h4>
+          <p>We measured pixel-level fidelity with peak signal-to-noise ratio (PSNR) and structural similarity with SSIM. We used Grad-XAI and SHAP to examine how image regions contributed to the model outputs.</p>
+          <p className="doi">DOI {paper.doi}</p>
+          <div className="cta">
+            <a className="btn p" href={'https://doi.org/' + paper.doi}>Read Publication ↗</a>
+            <button className="btn" type="button" onClick={copy}>Copy DOI</button>
+          </div>
+          <span role="status">{feedback}</span>
+        </div>
+        <div>
+          <figure className="research-photo">
+            <img src={paper.artwork.src} alt={paper.artwork.alt} loading="lazy" width="1200" height="750" />
+            <figcaption>Ultrasound equipment · Illustrative photograph</figcaption>
+          </figure>
+          <h4>Model architectures</h4>
+          {models.map(([name, description, id]) => (
+            <details key={name}>
+              <summary>{name}</summary><p>{description}</p>
+              <a href={'https://arxiv.org/abs/' + id}>{name} paper ↗</a>
+            </details>
           ))}
         </div>
-      </section>
-      <ProjectModal project={project} onClose={closeProject} />
-    </>
+      </div>
+    </section>
   );
 }
