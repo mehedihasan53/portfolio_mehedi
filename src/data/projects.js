@@ -78,20 +78,24 @@ export const featuredProjects = [
   },
   {
     id: 'at-taysir',
-    illustration: { src: '/images/projects/at-taysir.svg', alt: 'At-Taysir lettering with a geometric arch motif' },
+    screenshots: [{ src: '/images/projects/at-taysir-home.jpg', alt: 'At-Taysir Hifz Madrasa’s Bengali homepage with the school emblem, admissions and class information' }],
     priority: 3,
-    focus: 'Academic administration',
+    focus: 'Admissions and academics',
     title: 'At-Taysir Hifz Madrasa Management System',
     category: 'Educational Management System',
     status: 'Live',
     liveUrl: madrasaHomepage,
-    privacy: 'private',
-    description: 'A centralized system for student records, academic administration and examinations.',
+    privacy: 'restricted',
+    description: 'A bilingual school website where families can explore the curriculum, plan an admissions visit and contact At-Taysir Hifz Madrasa.',
     tech: ['Next.js App Router', 'Firebase Authentication', 'Firebase Admin SDK', 'Supabase', 'Role-based authorization'],
-    plannedFeatures: [
-      'Admissions, teacher records and class management',
-      'Examinations, results and Hifz progress tracking',
-      'Bengali and English notices and WhatsApp notifications',
+    verifiedFeatures: [
+      'Browse five departments and subjects by class from Play to Grade 5.',
+      'Compare residential, non-residential and day care options, then call for admission.',
+      'Switch between Bangla and English across the public site.',
+      'Find the school on Google Maps and contact the director.',
+      'Visit the notice board and photo gallery for school updates.',
+      'Apply for a teacher or administrator account that requires approval before activation.',
+      'Choose email or Google sign-in, or request a password reset.',
     ],
   },
   {
@@ -171,13 +175,16 @@ export const researchProjects = [
 ];
 
 export function artworkFor(item) {
+  if (item.id === 'at-taysir' && item.privacy === 'restricted') {
+    return item.screenshots?.[0]?.src === '/images/projects/at-taysir-home.jpg' ? item.screenshots[0] : null;
+  }
   if (item.privacy !== 'public') return null;
   return item.screenshots?.[0] ?? item.artwork;
 }
 
 export function actionsFor(item) {
   if (item.id === 'at-taysir') {
-    return item.liveUrl === madrasaHomepage ? [{ label: 'Visit At-Taysir ↗', href: madrasaHomepage }] : [];
+    return item.privacy === 'restricted' && item.liveUrl === madrasaHomepage ? [{ label: 'Visit At-Taysir ↗', href: madrasaHomepage }] : [];
   }
   if (item.id === 'unipilot' && item.privacy === 'restricted' && item.liveUrl) {
     return [{ label: 'Visit UniPilot ↗', href: item.liveUrl }];

@@ -36,11 +36,15 @@ test('selection, ordering and public evidence', () => {
 
 test('private and restricted records fail closed', () => {
   const [, , school, pilot] = featuredProjects;
-  assert.equal(school.privacy, 'private');
+  assert.equal(school.privacy, 'restricted');
+  assert.deepEqual(actionsFor({ ...school, privacy: 'private' }), []);
+  assert.equal(artworkFor(school).src, '/images/projects/at-taysir-home.jpg');
+  assert.ok(existsSync('dist' + artworkFor(school).src));
+  assert.equal(artworkFor({ ...school, screenshots: [{ src: '/other.jpg' }] }), null);
+  assert.equal(artworkFor(pilot), null);
+  assert.equal(pilot.screenshots.length, 0);
   assert.deepEqual(actionsFor({ ...school, liveUrl: 'https://example.org' }), []);
   for (const item of [school, pilot]) {
-    assert.equal(artworkFor(item), null);
-    assert.equal(item.screenshots.length, 0);
     assert.equal(item.repositoryUrl, null);
     assert.equal(item.study, undefined);
   }

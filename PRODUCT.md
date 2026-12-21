@@ -30,5 +30,5 @@ Use src/data/projects.js for public records, src/data/experience.js and src/data
 
 - Let readers inspect working examples or trace a claim to its source.
 - Separate current capabilities from proposed modules and unverified scope.
-- Keep At-Taysir at approved summary level with a public-safe decorative illustration only. Withhold institutional records and implementation details. Never expose UniPilot private repositories, personal records or credentials.
+- Show only the public At-Taysir homepage screenshot and public-facing features. Withhold institutional records and private implementation details. Never expose UniPilot private repositories, personal records or credentials.
 - Use concise English and preserve the distinction between academic prototypes and deployed systems.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Forms from '../workbench/Forms.jsx';
-import { featuredProjects, actionsFor } from '../../data/projects.js';
+import { featuredProjects, actionsFor, artworkFor } from '../../data/projects.js';
 import useProjectModal from '../../hooks/useProjectModal.js';
 import ProjectModal from '../ui/ProjectModal.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -46,7 +46,7 @@ export default function Projects() {
         </aside>
         <div className="exhibits">
           {featuredProjects.map(item => {
-            const shot = item.screenshots[0] ?? item.illustration;
+            const shot = artworkFor(item) ?? item.illustration;
             const caption = item.id === 'unipilot' ? 'Interface concept' : 'Illustrative hardware';
             const live = actionsFor(item).find(action => action.href === item.liveUrl);
             return (

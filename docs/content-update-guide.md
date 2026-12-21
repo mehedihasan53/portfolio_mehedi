@@ -8,7 +8,7 @@ Edit source records, never generated files in dist. Check desktop, keyboard, pho
 - Reorder by assigning consecutive unique priorities from 1. The export sorts them. Use focus for the compact caption beside the changing 3D sculpture. The GitHub count in src/data/siteContent.js describes the wider collection.
 - Place approved, optimized covers in public/images/projects. Reference them by /images/projects/filename with descriptive alt text in screenshots[0]. A conceptual illustration belongs in illustration and needs an accurate label. Review the caption logic in Projects.jsx and ProjectModal.jsx. Never place confidential files under public, even if no page links to them.
 - Change privacy deliberately. Private entries use only the approved inline summary, technology and planned scope. Restricted UniPilot accepts its cleared deployment only. Omit sensitive information entirely from client records. To remove an item from public presentation, remove it from the imported array and check the built bundle. Archived examples remain in src/data/archivedProjects.js.
-- At-Taysir links only to its public homepage at https://at-taysir-madrasa.vercel.app/. The private project entry keeps its illustration and summary. Keep institutional records, student images and repository links out of the portfolio.
+- At-Taysir links only to its public homepage at https://at-taysir-madrasa.vercel.app/. Its restricted entry uses the signed-out Bengali homepage screenshot and public features. Keep institutional records, student images and repository links out of the portfolio.
 
 ## Profile and career
 
