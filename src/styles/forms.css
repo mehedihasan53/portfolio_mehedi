@@ -2,7 +2,7 @@
 @font-face{font-family:Instrument;src:url('../assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
 :root,:root[data-theme]{--sans:Instrument,Arial,sans-serif;--serif:Bricolage,Arial,sans-serif}
 .nav .logo{font:750 26px/1 var(--serif);letter-spacing:-.055em;gap:5px;white-space:nowrap;max-width:none}
-.nav .logo img{width:49px;height:auto}
+.nav .logo img{width:44px;height:auto}
 h2,h3,.stat b,.timeline strong,#contact .contact h2,#education .qualifications article:first-child h3{font-family:var(--serif)}
 h2{font-weight:670;letter-spacing:-.045em}
 .hero.engineered{grid-template-columns:55% 45%;min-height:min(70svh,65vw,850px);padding-block:clamp(28px,4svh,60px) clamp(42px,6svh,84px)}

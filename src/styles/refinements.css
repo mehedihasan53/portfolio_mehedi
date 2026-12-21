@@ -1,5 +1,5 @@
 .nav .logo {gap:9px}
-footer img[src="/favicon.svg"] {width:42px;height:auto}
+footer img[src="/favicon.svg"] {width:34px;height:auto}
 .skill-intro {position:sticky;top:calc(var(--bar-height) + 28px)}
 .skill-stack {
   width:clamp(112px,14vw,204px);aspect-ratio:1;margin:8% auto 0;

@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
-  <title>MHE</title>
-  <path fill="none" stroke="#e65a24" stroke-width="6" stroke-linejoin="miter"
-    d="M4 35V6h1l9 15L23 6h1v29M24 20h17M58 8H41v24h17M41 20h14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MHE — Mehedi Hasan Emon</title>
+  <path fill="#ff8a42" transform="matrix(.875 .4375 -.875 .4375 32 1)"
+    d="M0 32V0H8L16 12 24 0H32V32H24V14L16 26 8 14V32Z"/>
+  <path fill="#d74612" transform="matrix(.875 .4375 0 .9375 3 18)"
+    d="M0 0H9V12H23V0H32V32H23V20H9V32H0Z"/>
+  <path fill="#f66721" transform="matrix(.875 -.4375 0 .9375 33 32)"
+    d="M0 0H32V8H9V12.5H28V19.5H9V24H32V32H0Z"/>
 </svg>
