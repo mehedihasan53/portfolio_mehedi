@@ -44,7 +44,7 @@ test('private and restricted records fail closed', () => {
     assert.equal(item.repositoryUrl, null);
     assert.equal(item.study, undefined);
   }
-  assert.equal(school.liveUrl, null);
+  assert.deepEqual(actionsFor(school).map(a => a.href), ['https://at-taysir-madrasa.vercel.app/']);
   assert.deepEqual(actionsFor(pilot).map(a => a.href), ['https://unipilot-neon.vercel.app']);
 });
 

@@ -14,6 +14,8 @@ function project(record) {
   };
 }
 
+const madrasaHomepage = 'https://at-taysir-madrasa.vercel.app/';
+
 export const featuredProjects = [
   {
     id: 'bloodconnect',
@@ -81,9 +83,10 @@ export const featuredProjects = [
     focus: 'Academic administration',
     title: 'At-Taysir Hifz Madrasa Management System',
     category: 'Educational Management System',
-    status: 'Private — In Development',
+    status: 'Live',
+    liveUrl: madrasaHomepage,
     privacy: 'private',
-    description: 'A centralized system in development for student records, academic administration and examinations.',
+    description: 'A centralized system for student records, academic administration and examinations.',
     tech: ['Next.js App Router', 'Firebase Authentication', 'Firebase Admin SDK', 'Supabase', 'Role-based authorization'],
     plannedFeatures: [
       'Admissions, teacher records and class management',
@@ -173,6 +176,9 @@ export function artworkFor(item) {
 }
 
 export function actionsFor(item) {
+  if (item.id === 'at-taysir') {
+    return item.liveUrl === madrasaHomepage ? [{ label: 'Visit At-Taysir ↗', href: madrasaHomepage }] : [];
+  }
   if (item.id === 'unipilot' && item.privacy === 'restricted' && item.liveUrl) {
     return [{ label: 'Visit UniPilot ↗', href: item.liveUrl }];
   }

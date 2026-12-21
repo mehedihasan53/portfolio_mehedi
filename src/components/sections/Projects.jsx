@@ -67,11 +67,12 @@ export default function Projects() {
                       <h4>Planned modules</h4>
                       <ul>{item.plannedFeatures.map(feature => <li key={feature}>{feature}</li>)}</ul>
                     </details>
-                  ) : (
+                  ) : null}
+                  {(item.privacy !== 'private' || live) && (
                     <div className="project-links">
-                      <button type="button" onClick={() => openProject(item)} aria-haspopup="dialog">
+                      {item.privacy !== 'private' && <button type="button" onClick={() => openProject(item)} aria-haspopup="dialog">
                         {item.study ? 'Read case study' : 'View details'} +
-                      </button>
+                      </button>}
                       {live && <a href={live.href} target="_blank" rel="noopener noreferrer">{live.label}</a>}
                     </div>
                   )}
