@@ -4,7 +4,7 @@ The Phase 05 [revision brief](docs/portfolio-redesign-prompt.md) supersedes the 
 
 ## Materials and hierarchy
 
-The whole page inherits the selected theme. Use carbon #101112, ivory #F3F0E8, orange #E86532 and the darker #A03711 for text on ivory. Use locally hosted Bricolage Grotesque for the visible full name and section titles, Instrument Sans for reading and Courier New for short captions. Keep the single Mehedi wordmark in the navigation. Shared styles are in src/styles/engineered.css and editorial.css. The latest theme and layout overrides are in release.css and forms.css.
+The whole page inherits the selected theme. Use carbon #101112, ivory #F3F0E8, orange #E86532 and the darker #A03711 for text on ivory. Use locally hosted Bricolage Grotesque for the visible full name and section titles, Instrument Sans for reading and Courier New for short captions. Use the standalone MHE folded ribbon in the navigation. Keep the full name in the home link's accessible label. Shared styles are in src/styles/engineered.css and editorial.css. The latest theme and layout overrides are in release.css and forms.css.
 
 ## Motion and fallback
 

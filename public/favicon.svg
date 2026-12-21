@@ -1,9 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 443 1101 405" width="1101" height="405" role="img" aria-labelledby="title">
   <title id="title">MHE — Mehedi Hasan Emon</title>
-  <path fill="#ff8a42" transform="matrix(.875 .4375 -.875 .4375 32 1)"
-    d="M0 32V0H8L16 12 24 0H32V32H24V14L16 26 8 14V32Z"/>
-  <path fill="#d74612" transform="matrix(.875 .4375 0 .9375 3 18)"
-    d="M0 0H9V12H23V0H32V32H23V20H9V32H0Z"/>
-  <path fill="#f66721" transform="matrix(.875 -.4375 0 .9375 33 32)"
-    d="M0 0H32V8H9V12.5H28V19.5H9V24H32V32H0Z"/>
+  <defs>
+    <linearGradient id="left" x2=".45" y2="1">
+      <stop stop-color="#9b1900"/><stop offset="1" stop-color="#ff4100"/>
+    </linearGradient>
+    <linearGradient id="crease" x2="0" y2="1">
+      <stop offset=".34" stop-color="#671000"/><stop offset="1" stop-color="#cd2900"/>
+    </linearGradient>
+    <linearGradient id="stem" x1=".2" y1=".2" x2=".7" y2=".85">
+      <stop stop-color="#721000"/><stop offset=".52" stop-color="#f53d00"/><stop offset="1" stop-color="#ff5500"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".25" y1=".7" x2="1" y2=".1">
+      <stop stop-color="#fc3300"/><stop offset=".62" stop-color="#ff5400"/><stop offset="1" stop-color="#ff8b00"/>
+    </linearGradient>
+    <linearGradient id="upright" x2=".3" y2="1">
+      <stop stop-color="#ee3900"/><stop offset=".58" stop-color="#7a1000"/><stop offset="1" stop-color="#f23b00"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".15" y1="0" x2=".65" y2=".74">
+      <stop stop-color="#801100"/><stop offset=".42" stop-color="#ef4000"/><stop offset="1" stop-color="#ff5600"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1=".62" x2="1" y2=".5">
+      <stop stop-color="#cb3700"/><stop offset=".24" stop-color="#ff8000"/><stop offset=".55" stop-color="#ff5900"/><stop offset="1" stop-color="#ff7400"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#crease)" d="M188 477 350 651 517 472V634L334 846 186 649Z"/>
+  <path fill="url(#left)" d="M112 444H219L194 847H78Z"/>
+  <path fill="url(#stem)" d="M477 479 590 444 592 847H477Z"/>
+  <path fill="url(#fold)" d="M112 444H228L349 595 443 465Q459 444 473 444H590C548 444 458 614 354 775Z"/>
+  <path fill="url(#edge)" d="M825 569 968 494Q938 551 931 594H1142L1084 689H918Q914 750 961 750H1178L1116 847H944Q813 847 811 692Z"/>
+  <path fill="url(#upright)" d="M722 444H830V847H722Z"/>
+  <path fill="url(#sweep)" d="M591 594H724C809 594 804 444 945 444H1175L1117 535H947C851 535 850 690 723 690H591Z"/>
 </svg>

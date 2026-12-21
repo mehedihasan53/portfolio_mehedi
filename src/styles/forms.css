@@ -1,8 +1,8 @@
 @font-face{font-family:Bricolage;src:url('../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Instrument;src:url('../assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
 :root,:root[data-theme]{--sans:Instrument,Arial,sans-serif;--serif:Bricolage,Arial,sans-serif}
-.nav .logo{font:750 26px/1 var(--serif);letter-spacing:-.055em;gap:5px;white-space:nowrap;max-width:none}
-.nav .logo img{width:44px;height:auto}
+.nav .logo{min-height:44px;max-width:none}
+.nav .logo img{width:92px;height:auto}
 h2,h3,.stat b,.timeline strong,#contact .contact h2,#education .qualifications article:first-child h3{font-family:var(--serif)}
 h2{font-weight:670;letter-spacing:-.045em}
 .hero.engineered{grid-template-columns:55% 45%;min-height:min(70svh,65vw,850px);padding-block:clamp(28px,4svh,60px) clamp(42px,6svh,84px)}
@@ -61,7 +61,6 @@ h2{font-weight:670;letter-spacing:-.045em}
   .gallery{grid-template-columns:25% minmax(0,1fr);gap:4%}
   .exhibits .exhibit[data-project]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
   .nav .links{font-size:12px}
-  .nav .logo{font-size:21px}
   .print-back small{font-size:10px}
 }
 @media(max-width:960px){
@@ -95,8 +94,6 @@ h2{font-weight:670;letter-spacing:-.045em}
   .nav .links{font-size:16px}
 }
 @media(max-width:370px){
-  .nav .logo{font-size:18px;gap:2px}
-  .nav .logo img{width:36px}
   .hero.engineered{gap:12px;padding-block:16px}
   .hero.engineered .signature h1{font-size:9vw}
   .identity .role{font-size:21px}

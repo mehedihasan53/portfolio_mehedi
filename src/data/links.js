@@ -13,7 +13,6 @@ export const links = {
 };
 
 export const navigation = {
-  brand: 'Mehedi',
   sections: [
     { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },

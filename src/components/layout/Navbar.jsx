@@ -54,7 +54,9 @@ export default function Navbar() {
       }
     }}>
       <nav className="nav" aria-label={labels.mainNavigation}>
-        <a className="logo" href="#top" aria-label="Mehedi, home" onClick={() => setMenuOpen(false)}><img src="/favicon.svg" alt="" width="38" height="38" />{navigation.brand}</a>
+        <a className="logo" href="#top" aria-label="Mehedi Hasan Emon, home" onClick={() => setMenuOpen(false)}>
+          <img src="/favicon.svg" alt="" width="92" height="34" />
+        </a>
         <div className={`links${menuOpen ? ' open' : ''}`} id="navigation-links" data-lenis-prevent>
           {navigation.sections.map((item) => (
             <a href={item.href} aria-current={current === item.href ? 'location' : undefined} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
