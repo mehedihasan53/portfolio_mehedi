@@ -1,0 +1,71 @@
+.nav .logo {gap:9px}
+footer img[src="/favicon.svg"] {width:42px;height:auto}
+.skill-intro {position:sticky;top:calc(var(--bar-height) + 28px)}
+.skill-stack {
+  width:clamp(112px,14vw,204px);aspect-ratio:1;margin:8% auto 0;
+  perspective:900px;position:relative;pointer-events:none;
+}
+.skill-stack span {
+  z-index:calc(9 - var(--layer));
+  position:absolute;inset:0;border:2px solid var(--muted);border-radius:10%;
+  background:color-mix(in srgb,var(--bg) 75%,transparent);
+  transform:translateY(calc(var(--layer) * 9% - 30%)) rotateX(68deg) rotateZ(-40deg);
+  transition:transform .5s var(--ease),background-color .35s;
+}
+.skill-stack span[data-active=true] {
+  transform:translate(23%,calc(var(--layer) * 9% - 30%)) rotateX(68deg) rotateZ(-40deg);
+  background:var(--accent);border-color:var(--accent);
+}
+.expertise dt button {color:inherit;font:inherit;text-align:left;padding:0;background:none;border:none;cursor:pointer}
+.expertise dt button[aria-pressed=true] {color:var(--accent)}
+#research h3 {font:610 clamp(28px,4.2vw,68px)/1.07 var(--serif);max-width:35ch;letter-spacing:-.036em}
+#research .journal {border-top:1px solid var(--line);padding-top:16px}
+.resolution {position:relative;isolation:isolate;overflow:hidden}
+.resolution .soft-copy {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.soft-copy img {filter:blur(5px);transform:scale(1.07)}
+.resolution span {
+  position:absolute;top:50%;left:clamp(21px,var(--split),100% - 21px);
+  transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;
+  font:700 22px var(--sans);color:var(--accent-ink);background:var(--accent);border-radius:50%;
+}
+.resolution::after {content:'';position:absolute;inset:0 auto 0 var(--split);width:2px;background:var(--accent);pointer-events:none}
+.resolution span {z-index:1;pointer-events:none}
+.resolution input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.resolution:focus-within {outline:3px solid var(--accent);outline-offset:4px}
+.comparison-key {display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
+#education .qualifications {padding:0;border:0;background:none;display:grid;gap:22px;align-content:start}
+#education .qualifications article:nth-child(n) {
+  padding:clamp(20px,2.2vw,38px);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--accent) 6%,var(--bg));
+}
+#education .qualifications article+article {background:var(--surface)}
+.credential {display:flex;align-items:center;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.credential svg {color:var(--accent);flex:none;width:clamp(52px,5vw,82px);height:auto}
+.credential strong {font:620 clamp(17px,1.4vw,24px)/1.2 var(--sans)}
+#education .credential .tag {margin-bottom:5px;font-size:12px}
+#education .qualifications article:nth-child(n) h3 {font:650 clamp(26px,2.55vw,44px)/1.08 var(--serif);margin:24px 0 12px;text-wrap:balance}
+#education .qualifications summary {border-top:1px solid var(--line);padding-bottom:0}
+@media(prefers-reduced-motion:no-preference) {
+  .skill-intro[data-revealed=true] .skill-stack span {animation:unfold .85s var(--ease)}
+  .research-photo[data-revealed=true] .resolution {animation:scan-in 1s var(--ease)}
+  .qualifications article:hover svg {transform:perspective(220px) rotateY(-24deg) rotateZ(-5deg)}
+  .credential svg {transition:transform .4s var(--ease)}
+}
+@keyframes unfold {from {transform:rotateX(68deg) rotateZ(-12deg)}}
+@keyframes scan-in {from {clip-path:inset(0 94% 0 0)} to {clip-path:inset(0)}}
+@media(max-width:960px) {
+  .skill-intro {position:static;display:flex;align-items:center;justify-content:space-between}
+  #skills .skill-intro h2 {margin:0;max-width:65%}
+  .skill-stack {width:min(16vw,102px);margin:0 8% 0 0;flex:none}
+  .skill-stack span {border-width:1px}
+}
+@media(max-width:420px) {
+  .nav .logo {gap:5px}
+  .nav .logo img {width:36px}
+  .credential {gap:12px}
+}
+@media(max-width:760px) and (max-height:730px) and (orientation:portrait) {
+  .hero.engineered {padding-block:10px 16px;gap:10px}
+  .hero.engineered .portrait-stage {width:min(49%,26svh);min-width:118px}
+  .identity .lead {font-size:14px;margin:6px auto 12px}
+}

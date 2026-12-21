@@ -2,10 +2,10 @@
 @font-face{font-family:Instrument;src:url('../assets/fonts/instrument-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
 :root,:root[data-theme]{--sans:Instrument,Arial,sans-serif;--serif:Bricolage,Arial,sans-serif}
 .nav .logo{font:750 26px/1 var(--serif);letter-spacing:-.055em;gap:5px;white-space:nowrap;max-width:none}
-.nav .logo img{width:37px;height:37px}
+.nav .logo img{width:49px;height:auto}
 h2,h3,.stat b,.timeline strong,#contact .contact h2,#education .qualifications article:first-child h3{font-family:var(--serif)}
 h2{font-weight:670;letter-spacing:-.045em}
-.hero.engineered{grid-template-columns:55% 45%;min-height:clamp(605px,79svh,970px);padding-block:clamp(65px,7vw,124px)}
+.hero.engineered{grid-template-columns:55% 45%;min-height:min(70svh,850px);padding-block:clamp(28px,4svh,60px) clamp(42px,6svh,84px)}
 .signature{animation:none;z-index:1}
 .signature .location{font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .location::before{content:'';width:34px;height:2px;background:var(--accent)}
@@ -71,7 +71,7 @@ h2{font-weight:670;letter-spacing:-.045em}
   .gallery{grid-template-columns:30% minmax(0,1fr)}
 }
 @media(max-width:760px){
-  .hero.engineered{grid-template-columns:100%;grid-template-rows:auto auto auto;min-height:0;gap:22px;padding-block:30px}
+  .hero.engineered{grid-template-columns:100%;grid-template-rows:auto auto auto;min-height:0;gap:16px;padding-block:14px 24px}
   .hero.engineered .signature h1{font-size:min(9vw,64px);margin:0;text-align:center;white-space:normal}
   .hero.engineered .signature h1 span{display:inline}
   .signature .location{justify-content:center;font-size:12px;margin:0 0 10px}
@@ -96,7 +96,7 @@ h2{font-weight:670;letter-spacing:-.045em}
 }
 @media(max-width:370px){
   .nav .logo{font-size:18px;gap:2px}
-  .nav .logo img{width:28px}
+  .nav .logo img{width:36px}
   .hero.engineered{gap:12px;padding-block:16px}
   .hero.engineered .signature h1{font-size:9vw}
   .identity .role{font-size:21px}

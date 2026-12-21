@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <g fill="none" stroke="#e25a25" stroke-width="5.6" stroke-linecap="round">
-    <path d="M5 34V19a6 6 0 0 1 12 0v10a6 6 0 0 0 12 0V19a6 6 0 0 1 12 0v15"/>
-    <path d="M17 20a6 6 0 0 1 12 0"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
+  <title>MHE</title>
+  <path fill="none" stroke="#e65a24" stroke-width="6" stroke-linejoin="miter"
+    d="M4 35V6h1l9 15L23 6h1v29M24 20h17M58 8H41v24h17M41 20h14"/>
 </svg>

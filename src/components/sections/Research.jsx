@@ -10,6 +10,26 @@ const models = [
   ['SwinIR', 'A transformer that shares information across shifted windows of an image.', '2108.10257'],
 ];
 
+function ResolutionDemo({ artwork }) {
+  const [split, setSplit] = useState(42);
+  return (
+    <Reveal as="figure" className="research-photo">
+      <div className="resolution" style={{ '--split': split + '%' }}>
+        <img src={artwork.src} alt={artwork.alt} loading="lazy" width="1200" height="750" />
+        <div className="soft-copy" aria-hidden="true">
+          <img src={artwork.src} alt="" loading="lazy" width="1200" height="750" />
+        </div>
+        <span aria-hidden="true">↔</span>
+        <input type="range" min="0" max="100" value={split}
+          aria-label="Compare blurred and original photograph" aria-valuetext={split + '% blurred'}
+          onChange={event => setSplit(Number(event.target.value))} />
+      </div>
+      <div className="comparison-key"><span>Blurred</span><span>Original</span></div>
+      <figcaption>Drag to compare detail in an equipment photo. This illustration shows no study results.</figcaption>
+    </Reveal>
+  );
+}
+
 export default function Research() {
   const [paper] = researchProjects;
   const [feedback, setFeedback] = useState('');
@@ -41,10 +61,7 @@ export default function Research() {
           <span role="status">{feedback}</span>
         </div>
         <div>
-          <figure className="research-photo">
-            <img src={paper.artwork.src} alt={paper.artwork.alt} loading="lazy" width="1200" height="750" />
-            <figcaption>Ultrasound equipment · Illustrative photograph</figcaption>
-          </figure>
+          <ResolutionDemo artwork={paper.artwork} />
           <h4>Model architectures</h4>
           {models.map(([name, description, id]) => (
             <details key={name}>
