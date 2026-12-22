@@ -102,6 +102,7 @@
   display:block;
   width:100%;
   height:auto;
+  clip-path:url(#editor-portrait-edge);
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
 }
 .editor-lip {
