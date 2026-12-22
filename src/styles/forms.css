@@ -25,11 +25,19 @@ h2{font-weight:670;letter-spacing:-.045em}
 .portrait-monogram{
   position:absolute;inset:auto 0 0;aspect-ratio:514/405;
   background:url('/favicon.svg') left center / 214.2% 100% no-repeat;
+  transform-origin:center bottom;
+}
+@media (prefers-reduced-motion:no-preference){
+  .portrait-monogram{animation:monogram-tilt 4.5s ease-in-out infinite alternate}
+  .portrait-print[data-turned=true] .portrait-monogram{animation-play-state:paused}
+  @keyframes monogram-tilt{
+    from{transform:perspective(1050px) rotateY(-5deg) rotateX(4deg)}
+    to{transform:perspective(1050px) rotateY(5deg) rotateX(-6deg)}
+  }
 }
 .portrait-front img{
   inset:auto auto 0 0;width:100%;height:132.5%;
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
-  filter:grayscale(1) contrast(1.08);
 }
 .portrait-front::after{
   content:'';position:absolute;inset:auto 0 0 auto;width:29%;height:31%;
