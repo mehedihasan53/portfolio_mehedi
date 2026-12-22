@@ -90,7 +90,7 @@ h3 { letter-spacing:-.025em; }
 .portrait-print[aria-pressed=true] .print-sheet { transform:rotateY(180deg); }
 /* WebKit can paint the mirrored face even with backface-visibility hidden. */
 .print-back[aria-hidden=true],
-.portrait-print[aria-pressed=true] .print-sheet img {
+.portrait-print[aria-pressed=true] .portrait-front {
   visibility:hidden;
   transition:visibility 0s .22s;
 }

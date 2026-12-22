@@ -20,25 +20,50 @@ h2{font-weight:670;letter-spacing:-.045em}
   transform:rotate(0);animation:none;z-index:1;
   background:transparent;border:0;box-shadow:none;
 }
-.print-sheet img{
-  inset:auto auto 0 -10%;width:120%;height:120%;
+.portrait-front{
+  position:absolute;inset:0 -5%;overflow:hidden;backface-visibility:hidden;
+  border-radius:0 0 10% 10% / 0 0 9% 9%;
+}
+.portrait-stage::before{
+  content:'';position:absolute;inset:-6% 6% 58%;
+  background:radial-gradient(ellipse,#ffa35a38,transparent 70%);
+}
+.portrait-front img{
+  inset:auto auto -2px -6%;width:112%;height:123.2%;
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
-  clip-path:ellipse(49% 52% at 50% 48%);
+  filter:saturate(.82) contrast(1.03);
 }
-.portrait-orbit{
-  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
-  pointer-events:none;z-index:2;transition:opacity .18s;
+.portrait-arches{
+  position:absolute;inset:15% 0 6%;overflow:hidden;perspective:650px;
+  border-radius:50% 50% 0 0 / 52% 52% 0 0;
+  background:linear-gradient(135deg,#ffcb90,#f37733 39%,#b13710 75%);
 }
-.portrait-stage:has([aria-pressed=true]) .portrait-orbit{opacity:0}
+.portrait-arches span{
+  position:absolute;inset:var(--step) var(--step) -12%;
+  border-radius:50% 50% 0 0 / 46% 46% 0 0;
+  background:linear-gradient(127deg,#ffaf5c,#e5541c 48%,#ffad60 84%);
+  box-shadow:inset 1px 1px 2px #fff3c5aa,-6px -5px 18px #7b220866;
+}
+.portrait-arches span:nth-child(1){--step:4%}
+.portrait-arches span:nth-child(2){--step:8%}
+.portrait-arches span:nth-child(3){--step:12%}
+.portrait-arches span:nth-child(4){
+  --step:16%;background:linear-gradient(130deg,#ac330b,#ff9c4c 53%,#ffe5bf);
+}
 @media(prefers-reduced-motion:no-preference){
-  .portrait-orbit{animation:orbit-drift 4.8s ease-in-out alternate infinite;transform-origin:50% 60%}
-  @keyframes orbit-drift{to{transform:rotate(-6deg) translateY(-2%)}}
+  .portrait-arches span{animation:arch-light 6s ease-in-out infinite alternate}
+  .portrait-arches span:nth-child(2){animation-delay:-.8s}
+  .portrait-arches span:nth-child(3){animation-delay:-1.6s}
+  .portrait-arches span:nth-child(4){animation-delay:-2.4s}
+  @keyframes arch-light{
+    from{transform:rotateY(-7deg) translateX(-2%)}
+    to{transform:rotateY(7deg) translateX(2%);box-shadow:inset 1px 1px 2px #fff3c5aa,6px -5px 18px #7b220866}
+  }
 }
 .print-back{border-radius:4.5% / 3.6%}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
-.portrait-stage .forms{position:absolute;left:50%;top:48%;width:155%;transform:translate(-50%,-50%);z-index:-1}
 .portrait-hint { display:none; }
 @media (pointer:coarse) {
   .hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:28px; }

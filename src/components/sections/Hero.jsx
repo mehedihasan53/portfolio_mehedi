@@ -1,4 +1,3 @@
-import Forms from '../workbench/Forms.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import avatar from '../../assets/images/avatar.jpg';
 import { heroContent } from '../../data/siteContent.js';
@@ -21,22 +20,6 @@ function Portrait() {
 
   return (
     <div className="portrait-stage">
-      <Forms />
-      <svg className="portrait-orbit" viewBox="0 0 400 500" aria-hidden="true">
-        <defs>
-          <radialGradient id="copper" cx=".3" cy=".22" r=".8">
-            <stop stopColor="#fff3d9" />
-            <stop offset=".28" stopColor="#ffab52" />
-            <stop offset=".7" stopColor="#ed5116" />
-            <stop offset=".92" stopColor="#9e2808" />
-            <stop offset="1" stopColor="#ff8948" />
-          </radialGradient>
-        </defs>
-        <circle cx="366" cy="60" r="22" fill="url(#copper)" />
-        <path d="M-38 315C-138 532 484 449 454 245" fill="none" stroke="url(#copper)" strokeWidth="3" />
-        <circle cx="-38" cy="315" r="7" fill="url(#copper)" />
-        <circle cx="55" cy="439" r="16" fill="url(#copper)" />
-      </svg>
       <button type="button" className="portrait-print" aria-pressed={turned}
         aria-label="Show Mehedi Hasan Emon’s professional experience"
         aria-describedby="print-description"
@@ -57,7 +40,12 @@ function Portrait() {
           }
         }}>
         <span className="print-sheet">
-          <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+          <span className="portrait-front">
+            <span className="portrait-arches" aria-hidden="true">
+              <span /><span /><span /><span />
+            </span>
+            <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+          </span>
           <span className="print-back" aria-hidden={!turned}>
             <small>Experience</small>
             {experience.roles.map(role => <strong key={role.title}>{role.title}<small>{role.details}</small></strong>)}
