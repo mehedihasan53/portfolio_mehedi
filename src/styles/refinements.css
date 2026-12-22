@@ -70,6 +70,5 @@
 }
 @media(max-width:760px) and (max-height:730px) and (orientation:portrait) {
   .hero.engineered {padding-block:10px 16px;gap:10px}
-  .hero.engineered .portrait-stage {width:min(58%,31svh);min-width:140px}
   .identity .lead {font-size:14px;margin:6px auto 12px}
 }

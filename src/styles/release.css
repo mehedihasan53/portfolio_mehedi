@@ -18,9 +18,6 @@ body::before,.nav .links.open { background:var(--bg); }
 .engineered h1 span:last-child {color:inherit;overflow:visible}
 .identity .role {font-size:clamp(17px,1.45vw,26px);color:var(--accent)}
 .identity .lead {margin:16px 0 26px;line-height:1.55}
-.portrait-stage {width:min(82%,49svh,516px)}
-.portrait-print {transform:rotate(2deg);box-shadow:11px 11px var(--orange),10px 22px 32px #0002}
-.print-back {color:var(--ivory)}
 .stats {border-top:1px solid var(--line)}
 .stat a {font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .stat b {font-weight:700;letter-spacing:-.04em}
@@ -66,7 +63,6 @@ footer nav {flex-wrap:wrap}
   .hero.engineered {grid-template-columns:100%;padding-block:26px 34px;gap:22px}
   .engineered h1 {font-size:clamp(25px,8.55vw,62px);margin:0;text-align:center;line-height:1.12}
   .engineered h1 span:last-child {display:inline}
-  .portrait-stage {margin:0 auto 8px;width:min(66%,35svh)}
   .identity {text-align:center}
   .identity .lead {margin:10px auto 18px;font-size:16px}
   .identity .cta {max-width:380px;margin:auto}
@@ -86,7 +82,6 @@ footer nav {flex-wrap:wrap}
 @media(max-width:360px) {
   .logo {white-space:normal;font-size:14px;max-width:96px}
   .hero.engineered {gap:14px;padding-block:20px}
-  .portrait-stage {width:28svh}
   .identity .lead {font-size:14px}
   .identity .role {font-size:14px;letter-spacing:-.04em}
 }
