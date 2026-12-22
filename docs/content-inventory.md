@@ -17,7 +17,7 @@ All three public deployments and all six public repository URLs returned HTTP 20
 
 - Confirm comparison, deadlines, checklists, SOP, Uni-Assist/VPD, decisions, finance, embassy preparation, dashboard and Gmail, Calendar and Sheets workflows separately. Keep integrations out of completed features until demonstrated. The stack remains unconfirmed.
 - Keep At-Taysir private. A later public release would require explicit clearance and a privacy change in addition to a URL.
-- The three existing app screenshots are mobile views. Desktop captures would improve future case studies. Seek a cleared UniPilot illustration or sample view if needed. No At-Taysir asset is requested. The release uses the two existing photos with explicit illustrative captions. No authorized image pairs or original prototype photographs are confirmed.
+- BloodConnect, PawMart and GameHub use desktop captures from their public homepages. The live review covered signed-out flows only. Protected dashboard descriptions draw on the existing source review and owner brief. At-Taysir and UniPilot use public screenshots. The research and hardware images remain illustrative.
 
 ## Research and Publication
 
