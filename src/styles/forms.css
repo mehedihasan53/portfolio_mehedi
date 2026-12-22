@@ -16,8 +16,15 @@ h2{font-weight:670;letter-spacing:-.045em}
 .identity .cta{margin-top:0}
 .identity .btn{min-height:48px;padding-inline:24px}
 .hero.engineered .portrait-stage{width:min(61%,44svh,462px);margin:0 auto;isolation:isolate}
-.portrait-print{transform:rotate(0);background:var(--bg);box-shadow:0 18px 32px #180e0426;animation:none;z-index:1}
-.print-sheet img,.print-back,.portrait-print{border-radius:48% 48% 4px 4px / 37% 37% 4px 4px}
+.portrait-print{
+  transform:rotate(0);animation:none;z-index:1;
+  background:#faf6ed;
+  border:clamp(4px,.5vw,8px) solid #faf6ed;
+  border-radius:6% / 4.8%;
+  box-shadow:0 0 0 1px #2718071a,0 3px 6px #27180724,0 18px 36px -12px #27180755;
+}
+.print-sheet img,.print-back{border-radius:4.5% / 3.6%}
+.print-sheet img{object-view-box:inset(14% 7% 0)}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
