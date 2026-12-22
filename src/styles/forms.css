@@ -20,8 +20,6 @@ h2{font-weight:670;letter-spacing:-.045em}
 .print-sheet img,.print-back,.portrait-print{border-radius:48% 48% 4px 4px / 37% 37% 4px 4px}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
-.print-tab{transform:none;right:-4%;bottom:6%;background:var(--carbon);color:var(--ivory);font:600 13px var(--sans);letter-spacing:0;text-transform:none;box-shadow:0 4px 12px #0002}
-.print-tab:hover,.portrait-print:hover .print-tab{color:var(--carbon)}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
 .portrait-stage .forms{position:absolute;left:50%;top:51%;width:162%;transform:translate(-50%,-50%);z-index:-1}
 .forms canvas,.form-fallback,.form-fallback i{display:block;position:absolute;inset:0;width:100%;height:100%}
@@ -82,7 +80,6 @@ h2{font-weight:670;letter-spacing:-.045em}
   .identity .btn{padding:10px;min-height:44px}
   .print-back{font-size:16px;gap:4px}
   .print-back small{font-size:9px;margin-top:5px;letter-spacing:.02em}
-  .print-tab{font-size:11px;padding:8px}
   .gallery{display:block}
   .gallery-index{top:calc(var(--bar-height) + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);display:flex;text-align:left;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}
   .gallery-index .forms{width:82px;flex:none}

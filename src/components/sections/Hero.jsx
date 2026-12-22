@@ -1,5 +1,5 @@
 import Forms from '../workbench/Forms.jsx';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import avatar from '../../assets/images/avatar.jpg';
 import { heroContent } from '../../data/siteContent.js';
 import experience from '../../data/experience.js';
@@ -8,13 +8,39 @@ import Reveal from '../ui/Reveal.jsx';
 
 function Portrait() {
   const [turned, setTurned] = useState(false);
+  const pointerType = useRef(null);
+
+  useEffect(() => {
+    if (!turned) return;
+    function dismiss(event) {
+      if (event.key === 'Escape') setTurned(false);
+    }
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, [turned]);
 
   return (
     <div className="portrait-stage">
       <Forms />
       <button type="button" className="portrait-print" aria-pressed={turned}
-        aria-labelledby="print-label" aria-describedby="print-description"
-        onClick={() => setTurned(value => !value)}>
+        aria-label="Show Mehedi Hasan Emon’s professional experience"
+        aria-describedby="print-description"
+        onPointerEnter={event => {
+          if (event.pointerType === 'mouse') setTurned(true);
+        }}
+        onPointerLeave={event => {
+          if (event.pointerType === 'mouse') setTurned(false);
+        }}
+        onBlur={() => setTurned(false)}
+        onPointerDown={event => {
+          // WebKit can report a touch-generated click as a mouse click.
+          pointerType.current = event.pointerType;
+        }}
+        onClick={event => {
+          if (event.detail === 0 || pointerType.current !== 'mouse') {
+            setTurned(value => !value);
+          }
+        }}>
         <span className="print-sheet">
           <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
           <span className="print-back" aria-hidden={!turned}>
@@ -22,7 +48,6 @@ function Portrait() {
             {experience.roles.map(role => <strong key={role.title}>{role.title}<small>{role.details}</small></strong>)}
           </span>
         </span>
-        <span className="print-tab" id="print-label">{turned ? 'Portrait' : 'Flip print'} ↻</span>
       </button>
       <span id="print-description" className="sr-only">
         {turned ? 'Return to the photograph of Mehedi Hasan Emon' : 'Show professional experience on the reverse of the portrait'}

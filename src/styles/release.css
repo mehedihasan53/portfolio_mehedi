@@ -20,7 +20,6 @@ body::before,.nav .links.open { background:var(--bg); }
 .identity .lead {margin:16px 0 26px;line-height:1.55}
 .portrait-stage {width:min(82%,49svh,516px)}
 .portrait-print {transform:rotate(2deg);box-shadow:11px 11px var(--orange),10px 22px 32px #0002}
-.print-tab {color:var(--carbon);background:var(--ivory);font-size:12px}
 .print-back {color:var(--ivory)}
 .stats {border-top:1px solid var(--line)}
 .stat a {font-size:14px;text-decoration:underline;text-underline-offset:4px}
@@ -72,7 +71,6 @@ footer nav {flex-wrap:wrap}
   .identity .lead {margin:10px auto 18px;font-size:16px}
   .identity .cta {max-width:380px;margin:auto}
   .signature {text-shadow:none}
-  .print-tab {right:-5%;padding:8px}
 }
 @media(max-width:600px){
   .file-label {gap:12px}
@@ -109,6 +107,5 @@ footer nav {flex-wrap:wrap}
   .hero.engineered .signature h1 { font-weight:500;letter-spacing:-.05em; }
 }
 @media(max-width:360px) {
-  .hero.engineered .print-tab { font-size:11px;right:-9%; }
   .identity .lead { margin:6px auto 10px; }
 }
