@@ -21,10 +21,10 @@ h2{font-weight:670;letter-spacing:-.045em}
   position:absolute;inset:0;backface-visibility:hidden;
   transform:translateZ(1px);
 }
-/* Isolate the folded M from the 1101 × 405 brand artwork. */
 .portrait-monogram{
-  position:absolute;inset:auto 0 0;aspect-ratio:514/405;
-  background:url('/favicon.svg') left center / 214.2% 100% no-repeat;
+  position:absolute;inset:auto -3% 0;aspect-ratio:500/460;
+  background:url('../assets/images/portrait-m.svg') center / contain no-repeat;
+  filter:drop-shadow(0 14px 12px #52170024);
   transform-origin:center bottom;
 }
 @media (prefers-reduced-motion:no-preference){
@@ -38,12 +38,15 @@ h2{font-weight:670;letter-spacing:-.045em}
 .portrait-front img{
   inset:auto auto 0 0;width:100%;height:132.5%;
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
+  clip-path:polygon(0 0,100% 0,100% 85%,84% 100%,16% 100%,0 85%);
 }
-.portrait-front::after{
-  content:'';position:absolute;inset:auto 0 0 auto;width:29%;height:31%;
-  clip-path:polygon(100% 0,100% 100%,0 100%);
-  background:linear-gradient(135deg,#852000 50%,#ef3d00 72%,#ff8900);
+.portrait-front::before,.portrait-front::after{
+  content:'';position:absolute;z-index:1;bottom:0;width:22%;height:30%;
+  clip-path:polygon(100% 0,100% 38%,21% 100%,0 100%);
+  background:linear-gradient(125deg,#ffb76e 30%,#ff6111 58%,#942200 86%);
 }
+.portrait-front::before{left:-2%;transform:scaleX(-1)}
+.portrait-front::after{right:-2%}
 .print-back{
   padding:10%;font:600 clamp(18px,2.2vw,34px)/1.1 var(--serif);
   background:#1d1c1a url('/favicon.svg') right 9% bottom 9% / 19% auto no-repeat;
