@@ -47,7 +47,7 @@ export const featuredProjects = [
     liveUrl: 'https://snazzy-salamander-1be15f.netlify.app/',
     repositoryUrl: 'https://github.com/mehedihasan53/blood-donation-client',
     additionalRepositories: [
-      { label: 'Server source ↗', href: 'https://github.com/mehedihasan53/blood-donation-server' },
+      { label: 'GitHub Server ↗', href: 'https://github.com/mehedihasan53/blood-donation-server' },
     ],
   },
   {
@@ -78,7 +78,7 @@ export const featuredProjects = [
     liveUrl: 'https://animated-gingersnap-8dfbae.netlify.app/',
     repositoryUrl: 'https://github.com/mehedihasan53/A10_PawMart_Client',
     additionalRepositories: [
-      { label: 'Server source ↗', href: 'https://github.com/mehedihasan53/A10_PawMart_Server' },
+      { label: 'GitHub Server ↗', href: 'https://github.com/mehedihasan53/A10_PawMart_Server' },
     ],
   },
   {
@@ -150,7 +150,7 @@ export const featuredProjects = [
     liveUrl: 'https://voluble-heliotrope-f0aabf.netlify.app/',
     repositoryUrl: 'https://github.com/mehedihasan53/A9-GameHub',
     additionalRepositories: [
-      { label: 'Server source ↗', href: 'https://github.com/mehedihasan53/GameHub_project_sarver' },
+      { label: 'GitHub Server ↗', href: 'https://github.com/mehedihasan53/GameHub_project_sarver' },
     ],
   },
   {
@@ -205,7 +205,7 @@ export function actionsFor(item) {
   if (item.doi) return [{ label: 'Read Publication', href: 'https://doi.org/' + item.doi }];
   return [
     { label: 'Live demo ↗', href: item.liveUrl },
-    { label: 'Source code ↗', href: item.repositoryUrl },
+    { label: item.additionalRepositories.length ? 'GitHub Client ↗' : 'Source code ↗', href: item.repositoryUrl },
     ...item.additionalRepositories,
     { label: 'Watch demo ↗', href: item.demoUrl },
     { label: 'Case study ↗', href: item.caseStudyAvailable && item.caseStudyUrl },

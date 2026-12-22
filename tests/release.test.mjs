@@ -34,6 +34,21 @@ test('selection, ordering and public evidence', () => {
   }
 });
 
+test('project details link to the correct public GitHub client and server', () => {
+  const repos = {
+    bloodconnect: ['blood-donation-client', 'blood-donation-server'],
+    pawmart: ['A10_PawMart_Client', 'A10_PawMart_Server'],
+    gamehub: ['A9-GameHub', 'GameHub_project_sarver'],
+  };
+  for (const item of featuredProjects) {
+    const links = actionsFor(item).filter(action => new URL(action.href).hostname === 'github.com');
+    assert.deepEqual(links, (repos[item.id] ?? []).map((name, index) => ({
+      label: index === 0 ? 'GitHub Client ↗' : 'GitHub Server ↗',
+      href: 'https://github.com/mehedihasan53/' + name,
+    })));
+  }
+});
+
 test('private and restricted records fail closed', () => {
   const [, , school, pilot] = featuredProjects;
   assert.equal(school.privacy, 'restricted');
