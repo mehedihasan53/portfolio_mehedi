@@ -15,81 +15,35 @@ h2{font-weight:670;letter-spacing:-.045em}
 .identity .lead{max-width:39ch;margin:12px 0 24px}
 .identity .cta{margin-top:0}
 .identity .btn{min-height:48px;padding-inline:24px}
-.hero.engineered .portrait-stage{width:min(61%,44svh,462px);margin:0 auto;isolation:isolate}
-.portrait-print{
-  transform:rotate(0);animation:none;z-index:1;
-  background:transparent;border:0;box-shadow:none;
-}
+.hero.engineered .portrait-stage{width:min(86%,58svh,566px);aspect-ratio:1.06;margin:0 auto;isolation:isolate}
+.portrait-print{transform:none;animation:none;background:transparent;box-shadow:none}
 .portrait-front{
   position:absolute;inset:0;backface-visibility:hidden;
-  transform-style:preserve-3d;
+  transform:translateZ(1px);
 }
-.portrait-aperture{
-  position:absolute;inset:11% -4% auto;aspect-ratio:1;
-  border-radius:50%;transform:translateZ(-45px);
-  background:linear-gradient(150deg,#ffb557,#fb621f 46%,#9b2506);
-  box-shadow:0 20px 35px -14px #6a230646;
+/* Isolate the folded M from the 1101 × 405 brand artwork. */
+.portrait-monogram{
+  position:absolute;inset:auto 0 0;aspect-ratio:514/405;
+  background:url('/favicon.svg') left center / 214.2% 100% no-repeat;
 }
-.portrait-aperture span{
-  position:absolute;left:44%;top:-2%;width:12%;height:43%;
-  transform-origin:50% 121%;
-  transform:rotate(var(--angle)) skewX(-13deg);
-  border-radius:36% 65% 50% 50% / 12% 18% 70% 50%;
-  background:linear-gradient(100deg,#ffdc99,#ff893a 17%,#ef4e0b 55%,#8f2108);
-  box-shadow:inset 1px 1px 1px #fff2c88a,3px 3px 6px #82200052;
-}
-.portrait-aperture::after{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:linear-gradient(135deg,#ffda877a,transparent 40%,#5f16067a);
-}
-.portrait-cutout{
-  position:absolute;inset:0 -5%;transform:translateZ(24px);
-  clip-path:ellipse(51% 60% at 50% 36%);
-}
-.portrait-cutout img{
-  inset:auto auto 2% -8%;width:116%;height:127.6%;
+.portrait-front img{
+  inset:auto auto 0 0;width:100%;height:132.5%;
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
-  filter:saturate(.86) contrast(1.03);
+  filter:grayscale(1) contrast(1.08);
 }
-.portrait-orbit{
-  position:absolute;inset:3% -22% auto;aspect-ratio:1;border-radius:50%;
-  transform:rotate(-21deg) rotateX(68deg);
-  border:2px solid #b4ada1;border-bottom:7px solid #eee9dd;
-  box-shadow:0 3px 1px #44372e80,inset 0 -2px 1px #504836;
-  transform-style:preserve-3d;
+.portrait-front::after{
+  content:'';position:absolute;inset:auto 0 0 auto;width:29%;height:31%;
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  background:linear-gradient(135deg,#852000 50%,#ef3d00 72%,#ff8900);
 }
-.portrait-orbit::after{
-  content:'';position:absolute;transform:rotateX(-68deg) translateZ(64px);bottom:7%;right:15%;width:7%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 31% 21%,white 2%,#ebe5db 14%,#827975 36%,#302722 49%,#b9bac2 70%,white 83%);
-  box-shadow:-3px 6px 8px #160c085e;
+.print-back{
+  padding:10%;font:600 clamp(18px,2.2vw,34px)/1.1 var(--serif);
+  background:#1d1c1a url('/favicon.svg') right 9% bottom 9% / 19% auto no-repeat;
+  text-wrap:balance;
 }
-@media(prefers-reduced-motion:no-preference){
-  .portrait-front{
-    transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
-    transition:transform .38s ease-out;
-  }
-  .portrait-aperture{animation:aperture-turn 48s linear infinite}
-  .portrait-cutout{animation:portrait-rise 5s ease-in-out infinite alternate}
-  @keyframes aperture-turn{to{transform:translateZ(-45px) rotate(1turn)}}
-  @keyframes portrait-rise{to{transform:translate3d(0,-1%,34px)}}
-}
-.print-back{border-radius:4.5% / 3.6%}
-.print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
-.print-back small{display:block;margin-top:14px;line-height:1.5}
+.print-back small{display:block;line-height:1.5}
+.print-back strong small{margin-top:14px;color:#ddd;font:500 clamp(12px,1.1vw,17px)/1.55 var(--sans);letter-spacing:0;text-transform:none}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
-
-.hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:32px; }
-.portrait-hint {
-  position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  width:max-content;margin-top:8px;padding:2px 5px;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  color:var(--text);font:600 12px/16px var(--sans);
-}
-.portrait-hint svg { color:var(--accent); }
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
-  .portrait-hint svg { animation:hint-turn 1.4s ease-in-out 1s 2; }
-  @keyframes hint-turn { 65%,100% { transform:rotate(180deg); } }
-}
 .forms canvas,.form-fallback,.form-fallback i{display:block;position:absolute;inset:0;width:100%;height:100%}
 .form-fallback i{inset:6% 20%;width:60%;height:88%;border:2px solid var(--orange);border-radius:50%}
 .forms[data-ready=false] canvas,.forms[data-ready=true] .form-fallback{visibility:hidden}
@@ -141,7 +95,7 @@ h2{font-weight:670;letter-spacing:-.045em}
   .hero.engineered .signature h1 span{display:inline}
   .signature .location{justify-content:center;font-size:12px;margin:0 0 10px}
   .location::before{width:20px}
-  .hero.engineered .portrait-stage{grid-area:2/1;width:min(55%,30svh,258px);min-width:148px;margin:8px auto}
+  .hero.engineered .portrait-stage{grid-area:2/1;width:min(65%,35svh,300px);min-width:148px;margin:8px auto}
   .identity{grid-area:3/1;max-width:100%;text-align:center}
   .identity .lead{margin:10px auto 16px;line-height:1.45}
   .identity .cta{margin:auto;max-width:370px}
@@ -169,7 +123,7 @@ h2{font-weight:670;letter-spacing:-.045em}
   .gallery-index{top:calc(var(--bar-height) + env(safe-area-inset-top,0px))}
   .gallery-index .forms{max-width:42svh}
   .hero.engineered{grid-template-columns:56% 44%;grid-template-rows:auto auto;gap:8px 0;padding-block:10px 14px;min-height:calc(100svh - var(--bar-height) - env(safe-area-inset-top,0px))}
-  .hero.engineered .portrait-stage{grid-area:1/2/3/3;min-width:0;width:min(59%,50svh);margin:auto}
+  .hero.engineered .portrait-stage{grid-area:1/2/3/3;min-width:0;width:min(70%,59svh);margin:auto}
   .hero.engineered .identity{grid-area:2/1}
   .hero.engineered .signature h1{font-size:min(5.2vw,10svh);margin-bottom:0}
   .hero.engineered .signature h1 span{display:inline}

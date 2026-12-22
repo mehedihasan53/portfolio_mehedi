@@ -74,7 +74,7 @@ h3 { letter-spacing:-.025em; }
 }
 .portrait-print {
   position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;
-  cursor:pointer;background:var(--orange);transform:rotate(4deg);perspective:1600px;
+  margin:0;perspective:1600px;
   box-shadow:clamp(8px,1.2vw,22px) clamp(8px,1.2vw,22px) var(--orange),12px 32px 56px #0008;
 }
 .print-sheet,.print-sheet img,.print-back { position:absolute;inset:0; }
@@ -87,10 +87,10 @@ h3 { letter-spacing:-.025em; }
   font-size:clamp(18px,2.2vw,40px);line-height:1.1;letter-spacing:-.045em;
 }
 .print-back small {color:#ff9366;}
-.portrait-print[aria-pressed=true] .print-sheet { transform:rotateY(180deg); }
+.portrait-print[data-turned=true] .print-sheet { transform:rotateY(180deg); }
 /* WebKit can paint the mirrored face even with backface-visibility hidden. */
 .print-back[aria-hidden=true],
-.portrait-print[aria-pressed=true] .portrait-front {
+.portrait-print[data-turned=true] .portrait-front {
   visibility:hidden;
   transition:visibility 0s .22s;
 }
