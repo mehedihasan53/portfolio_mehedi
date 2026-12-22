@@ -18,17 +18,27 @@ h2{font-weight:670;letter-spacing:-.045em}
 .hero.engineered .portrait-stage{width:min(61%,44svh,462px);margin:0 auto;isolation:isolate}
 .portrait-print{
   transform:rotate(0);animation:none;z-index:1;
-  background:#faf6ed;
-  border:clamp(4px,.5vw,8px) solid #faf6ed;
-  border-radius:6% / 4.8%;
-  box-shadow:0 0 0 1px #2718071a,0 3px 6px #27180724,0 18px 36px -12px #27180755;
+  background:transparent;border:0;box-shadow:none;
 }
-.print-sheet img,.print-back{border-radius:4.5% / 3.6%}
-.print-sheet img{object-view-box:inset(14% 7% 0)}
+.print-sheet img{
+  inset:auto auto 0 -10%;width:120%;height:120%;
+  mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
+  clip-path:ellipse(49% 52% at 50% 48%);
+}
+.portrait-orbit{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  pointer-events:none;z-index:2;transition:opacity .18s;
+}
+.portrait-stage:has([aria-pressed=true]) .portrait-orbit{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .portrait-orbit{animation:orbit-drift 4.8s ease-in-out alternate infinite;transform-origin:50% 60%}
+  @keyframes orbit-drift{to{transform:rotate(-6deg) translateY(-2%)}}
+}
+.print-back{border-radius:4.5% / 3.6%}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
-.portrait-stage .forms{position:absolute;left:50%;top:51%;width:162%;transform:translate(-50%,-50%);z-index:-1}
+.portrait-stage .forms{position:absolute;left:50%;top:48%;width:155%;transform:translate(-50%,-50%);z-index:-1}
 .portrait-hint { display:none; }
 @media (pointer:coarse) {
   .hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:28px; }
