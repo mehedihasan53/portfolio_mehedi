@@ -1,13 +1,25 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import avatar from '../../assets/images/avatar.jpg';
 import { heroContent } from '../../data/siteContent.js';
 import experience from '../../data/experience.js';
 import Button from '../ui/Button.jsx';
 import Reveal from '../ui/Reveal.jsx';
 
+function tiltPortrait(event) {
+  if (event.pointerType !== 'mouse') return;
+  const button = event.currentTarget;
+  const rect = button.getBoundingClientRect();
+  button.style.setProperty('--yaw', `${(event.clientX - rect.left) / rect.width * 18 - 9}deg`);
+  button.style.setProperty('--pitch', `${7 - (event.clientY - rect.top) / rect.height * 14}deg`);
+}
+
+function resetTilt(event) {
+  event.currentTarget.style.removeProperty('--yaw');
+  event.currentTarget.style.removeProperty('--pitch');
+}
+
 function Portrait() {
   const [turned, setTurned] = useState(false);
-  const pointerType = useRef(null);
 
   useLayoutEffect(() => {
     if (!turned) return;
@@ -23,28 +35,21 @@ function Portrait() {
       <button type="button" className="portrait-print" aria-pressed={turned}
         aria-label="Show Mehedi Hasan Emon’s professional experience"
         aria-describedby="print-description"
-        onPointerEnter={event => {
-          if (event.pointerType === 'mouse') setTurned(true);
-        }}
-        onPointerLeave={event => {
-          if (event.pointerType === 'mouse') setTurned(false);
-        }}
+        onPointerMove={tiltPortrait}
+        onPointerLeave={resetTilt}
         onBlur={() => setTurned(false)}
-        onPointerDown={event => {
-          // WebKit can report a touch-generated click as a mouse click.
-          pointerType.current = event.pointerType;
-        }}
-        onClick={event => {
-          if (event.detail === 0 || pointerType.current !== 'mouse') {
-            setTurned(value => !value);
-          }
-        }}>
+        onClick={() => setTurned(value => !value)}>
         <span className="print-sheet">
           <span className="portrait-front">
-            <span className="portrait-arches" aria-hidden="true">
-              <span /><span /><span /><span />
+            <span className="portrait-aperture" aria-hidden="true">
+              {Array.from({ length: 60 }, (_, index) => (
+                <span key={index} style={{ '--angle': `${index * 6}deg` }} />
+              ))}
             </span>
-            <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+            <span className="portrait-cutout">
+              <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+            </span>
+            <span className="portrait-orbit" aria-hidden="true" />
           </span>
           <span className="print-back" aria-hidden={!turned}>
             <small>Experience</small>
@@ -55,7 +60,7 @@ function Portrait() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
           </svg>
-          {turned ? 'Tap to return' : 'Tap to flip'}
+          {turned ? 'Portrait' : 'Experience'}
         </span>
       </button>
       <span id="print-description" className="sr-only">

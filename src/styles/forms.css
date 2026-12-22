@@ -21,60 +21,71 @@ h2{font-weight:670;letter-spacing:-.045em}
   background:transparent;border:0;box-shadow:none;
 }
 .portrait-front{
-  position:absolute;inset:0 -5%;overflow:hidden;backface-visibility:hidden;
-  border-radius:0 0 10% 10% / 0 0 9% 9%;
+  position:absolute;inset:0;backface-visibility:hidden;
+  transform-style:preserve-3d;
 }
-.portrait-stage::before{
-  content:'';position:absolute;inset:-6% 6% 58%;
-  background:radial-gradient(ellipse,#ffa35a38,transparent 70%);
+.portrait-aperture{
+  position:absolute;inset:11% -4% auto;aspect-ratio:1;
+  border-radius:50%;transform:translateZ(-45px);
+  background:linear-gradient(150deg,#ffb557,#fb621f 46%,#9b2506);
+  box-shadow:0 20px 35px -14px #6a230646;
 }
-.portrait-front img{
-  inset:auto auto -2px -6%;width:112%;height:123.2%;
+.portrait-aperture span{
+  position:absolute;left:44%;top:-2%;width:12%;height:43%;
+  transform-origin:50% 121%;
+  transform:rotate(var(--angle)) skewX(-13deg);
+  border-radius:36% 65% 50% 50% / 12% 18% 70% 50%;
+  background:linear-gradient(100deg,#ffdc99,#ff893a 17%,#ef4e0b 55%,#8f2108);
+  box-shadow:inset 1px 1px 1px #fff2c88a,3px 3px 6px #82200052;
+}
+.portrait-aperture::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(135deg,#ffda877a,transparent 40%,#5f16067a);
+}
+.portrait-cutout{
+  position:absolute;inset:0 -5%;transform:translateZ(24px);
+  clip-path:ellipse(51% 60% at 50% 36%);
+}
+.portrait-cutout img{
+  inset:auto auto 2% -8%;width:116%;height:127.6%;
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
-  filter:saturate(.82) contrast(1.03);
+  filter:saturate(.86) contrast(1.03);
 }
-.portrait-arches{
-  position:absolute;inset:15% 0 6%;overflow:hidden;perspective:650px;
-  border-radius:50% 50% 0 0 / 52% 52% 0 0;
-  background:linear-gradient(135deg,#ffcb90,#f37733 39%,#b13710 75%);
+.portrait-orbit{
+  position:absolute;inset:3% -22% auto;aspect-ratio:1;border-radius:50%;
+  transform:rotate(-21deg) rotateX(68deg);
+  border:2px solid #b4ada1;border-bottom:7px solid #eee9dd;
+  box-shadow:0 3px 1px #44372e80,inset 0 -2px 1px #504836;
+  transform-style:preserve-3d;
 }
-.portrait-arches span{
-  position:absolute;inset:var(--step) var(--step) -12%;
-  border-radius:50% 50% 0 0 / 46% 46% 0 0;
-  background:linear-gradient(127deg,#ffaf5c,#e5541c 48%,#ffad60 84%);
-  box-shadow:inset 1px 1px 2px #fff3c5aa,-6px -5px 18px #7b220866;
-}
-.portrait-arches span:nth-child(1){--step:4%}
-.portrait-arches span:nth-child(2){--step:8%}
-.portrait-arches span:nth-child(3){--step:12%}
-.portrait-arches span:nth-child(4){
-  --step:16%;background:linear-gradient(130deg,#ac330b,#ff9c4c 53%,#ffe5bf);
+.portrait-orbit::after{
+  content:'';position:absolute;transform:rotateX(-68deg) translateZ(64px);bottom:7%;right:15%;width:7%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 31% 21%,white 2%,#ebe5db 14%,#827975 36%,#302722 49%,#b9bac2 70%,white 83%);
+  box-shadow:-3px 6px 8px #160c085e;
 }
 @media(prefers-reduced-motion:no-preference){
-  .portrait-arches span{animation:arch-light 6s ease-in-out infinite alternate}
-  .portrait-arches span:nth-child(2){animation-delay:-.8s}
-  .portrait-arches span:nth-child(3){animation-delay:-1.6s}
-  .portrait-arches span:nth-child(4){animation-delay:-2.4s}
-  @keyframes arch-light{
-    from{transform:rotateY(-7deg) translateX(-2%)}
-    to{transform:rotateY(7deg) translateX(2%);box-shadow:inset 1px 1px 2px #fff3c5aa,6px -5px 18px #7b220866}
+  .portrait-front{
+    transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    transition:transform .38s ease-out;
   }
+  .portrait-aperture{animation:aperture-turn 48s linear infinite}
+  .portrait-cutout{animation:portrait-rise 5s ease-in-out infinite alternate}
+  @keyframes aperture-turn{to{transform:translateZ(-45px) rotate(1turn)}}
+  @keyframes portrait-rise{to{transform:translate3d(0,-1%,34px)}}
 }
 .print-back{border-radius:4.5% / 3.6%}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
-.portrait-hint { display:none; }
-@media (pointer:coarse) {
-  .hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:28px; }
-  .portrait-hint {
-    position:absolute;top:100%;left:50%;transform:translateX(-50%);
-    width:max-content;margin-top:5px;padding:2px 5px;background:var(--bg);
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    color:var(--text);font:600 12px/16px 'Instrument Sans',sans-serif;
-  }
-  .portrait-hint svg { color:var(--accent); }
+
+.hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:32px; }
+.portrait-hint {
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  width:max-content;margin-top:8px;padding:2px 5px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--text);font:600 12px/16px var(--sans);
 }
+.portrait-hint svg { color:var(--accent); }
 @media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
   .portrait-hint svg { animation:hint-turn 1.4s ease-in-out 1s 2; }
   @keyframes hint-turn { 65%,100% { transform:rotate(180deg); } }
