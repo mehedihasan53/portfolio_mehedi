@@ -1,5 +1,5 @@
 import Forms from '../workbench/Forms.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import avatar from '../../assets/images/avatar.jpg';
 import { heroContent } from '../../data/siteContent.js';
 import experience from '../../data/experience.js';
@@ -10,7 +10,7 @@ function Portrait() {
   const [turned, setTurned] = useState(false);
   const pointerType = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!turned) return;
     function dismiss(event) {
       if (event.key === 'Escape') setTurned(false);
@@ -47,6 +47,12 @@ function Portrait() {
             <small>Experience</small>
             {experience.roles.map(role => <strong key={role.title}>{role.title}<small>{role.details}</small></strong>)}
           </span>
+        </span>
+        <span className="portrait-hint" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
+          </svg>
+          {turned ? 'Tap to return' : 'Tap to flip'}
         </span>
       </button>
       <span id="print-description" className="sr-only">
