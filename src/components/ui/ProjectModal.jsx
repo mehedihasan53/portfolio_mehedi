@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { actionsFor, artworkFor } from '../../data/projects.js';
+import { actionsFor } from '../../data/projects.js';
 import { labels } from '../../data/siteContent.js';
 import Button from './Button.jsx';
 import Chip from './Chip.jsx';
@@ -41,22 +41,24 @@ export default function ProjectModal({ project, onClose }) {
     >
       {project && (
         <>
-          <Button
-            className="tg x"
-            aria-label={labels.closeProject}
-            ref={closeButtonRef}
-            onClick={onClose}
-          >
-            {labels.closeIcon}
-          </Button>
+          <div className="study-bar">
+            <span className="tag">{project.journalName ?? project.category}</span>
+            <Button
+              className="tg x"
+              aria-label={labels.closeProject}
+              ref={closeButtonRef}
+              onClick={onClose}
+            >
+              {labels.closeIcon}
+            </Button>
+          </div>
           {project.illustration ? (
             <figure>
               <img className="art" alt={project.illustration.alt} src={project.illustration.src} />
               <figcaption>Illustrative hardware · Original prototype photo unavailable</figcaption>
             </figure>
           ) : <ProjectArtwork project={project} />}
-          <div className="in" style={artworkFor(project) ? undefined : { paddingTop: 62 }}>
-            <span className="tag">{project.journalName ?? project.category}</span>
+          <div className="in">
             {project.status && <p className="sm">{project.status}</p>}
             <h3 id={`dialog-title-${project.id}`} style={{ fontSize: 28, margin: '6px 0 8px' }}>{project.title}</h3>
             <p className="muted" style={{ margin: 0 }}>{project.description}</p>
