@@ -8,6 +8,7 @@ import Reveal from '../ui/Reveal.jsx';
 
 function Portrait() {
   const [turned, setTurned] = useState(false);
+  const flipLabel = turned ? 'Tap to return' : 'Tap to flip';
   const pointerType = useRef(null);
   const stage = useRef(null);
 
@@ -70,7 +71,7 @@ function Portrait() {
         <span className="portrait-orb orb-small" aria-hidden="true" />
         <span className="portrait-glass" aria-hidden="true" />
         <button type="button" className="portrait-print" aria-pressed={turned}
-          aria-label="Show Mehedi Hasan Emon’s professional experience"
+          aria-label={flipLabel}
           aria-describedby="print-description"
           onPointerEnter={event => {
             if (event.pointerType === 'mouse') setTurned(true);
@@ -103,7 +104,7 @@ function Portrait() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
             </svg>
-            {turned ? 'Tap to return' : 'Tap to flip'}
+            {flipLabel}
           </span>
         </button>
       </div>

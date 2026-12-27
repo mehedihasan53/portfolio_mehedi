@@ -4,7 +4,7 @@ Mehedi Hasan Emon's portfolio, built with React, Vite and Three.js. It includes 
 
 ## Vercel deployment
 
-[View the live portfolio](https://mehedi-hasan-emon.vercel.app/). Vercel builds the GitHub `main` branch on push and publishes `dist` after a successful build. Configure the four public EmailJS settings from `.env.example` in the Vercel project before rebuilding. The canonical URL remains on Netlify.
+[View the live portfolio](https://mehedi-hasan-emon.vercel.app/). Vercel builds the GitHub `main` branch on push and publishes `dist` after a successful build. Configure the four public EmailJS settings from `.env.example` in the Vercel project before rebuilding. Vercel is the canonical host for search and social sharing.
 
 ## Local development
 

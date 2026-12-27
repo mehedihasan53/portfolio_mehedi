@@ -1,6 +1,6 @@
 # Netlify release guide
 
-The local release preview is http://127.0.0.1:4195/. The canonical site is https://mehedi-hasan-emon.netlify.app/. No deployment has been requested.
+The local release preview is http://127.0.0.1:4195/. The canonical site is https://mehedi-hasan-emon.vercel.app/. No deployment has been requested.
 
 ## Reproduce locally
 

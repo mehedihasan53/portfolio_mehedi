@@ -5,7 +5,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { actionsFor, artworkFor, featuredProjects, researchProjects } from '../src/data/projects.js';
 
 const read = file => readFileSync(file, 'utf8');
-const domain = 'https://mehedi-hasan-emon.netlify.app/';
+const domain = 'https://mehedi-hasan-emon.vercel.app/';
 
 test('EmailJS contact fields populate the live template and preserve reply details', () => {
   const params = contactParams({
@@ -17,6 +17,12 @@ test('EmailJS contact fields populate the live template and preserve reply detai
   assert.equal(params.reply_to, params.email);
   assert.equal(params.to_email, 'owner@example.org');
   assert.equal(params.message, 'পরীক্ষা\n\nContact email: visitor@example.org');
+});
+
+test('optional subject falls back to a readable EmailJS title', () => {
+  const params = contactParams({ name: 'Test', email: 'test@example.com', subject: '  ', message: 'Hello' }, 'owner@example.com');
+  assert.equal(params.subject, 'Portfolio inquiry');
+  assert.equal(params.title, params.subject);
 });
 
 test('selection, ordering and public evidence', () => {
@@ -91,6 +97,9 @@ test('SEO and publication data agree with the production build', () => {
   const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];
   const [person, article] = graph;
   assert.equal(person.url, domain);
+  assert.ok(html.includes('property="og:url" content="' + domain + '"'));
+  assert.ok(html.includes('property="og:image" content="' + domain + 'og-image.jpg"'));
+  assert.ok(html.includes('name="twitter:image" content="' + domain + 'og-image.jpg"'));
   assert.equal(article.identifier, researchProjects[0].doi);
   assert.equal(article.headline, researchProjects[0].title);
   assert.deepEqual(article.author.map(a => a.name ?? person.name), researchProjects[0].authors);

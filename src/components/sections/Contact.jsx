@@ -29,7 +29,6 @@ function validateForm(values) {
   } else if (!emailPattern.test(values.email.trim())) {
     errors.email = 'Enter an email address like name@example.com.';
   }
-  if (!values.subject.trim()) errors.subject = 'Please enter a subject.';
   if (!values.message.trim()) errors.message = 'Please enter a message.';
 
   return errors;
@@ -194,7 +193,7 @@ export default function Contact() {
             {fieldErrors.email && <span className="contact-field-error" id="contact-email-error">{fieldErrors.email}</span>}
           </div>
           <div className="contact-field contact-field-wide">
-            <label htmlFor="contact-subject">{contactContent.form.subjectLabel} <span aria-hidden="true">*</span></label>
+            <label htmlFor="contact-subject">{contactContent.form.subjectLabel} <small>(optional)</small></label>
             <input
               id="contact-subject"
               name="subject"
@@ -203,11 +202,7 @@ export default function Contact() {
               onChange={updateField}
               maxLength={150}
               disabled={isSending}
-              required
-              aria-invalid={Boolean(fieldErrors.subject)}
-              aria-describedby={fieldErrors.subject ? 'contact-subject-error' : undefined}
             />
-            {fieldErrors.subject && <span className="contact-field-error" id="contact-subject-error">{fieldErrors.subject}</span>}
           </div>
           <div className="contact-field contact-field-wide">
             <label htmlFor="contact-message">{contactContent.form.messageLabel} <span aria-hidden="true">*</span></label>

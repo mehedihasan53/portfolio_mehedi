@@ -60,7 +60,7 @@ export const sectionHeadings = {
 };
 
 export const contactContent = {
-  description: 'I welcome software engineering opportunities, client projects and research collaborations. Email is the fastest way to reach me.',
+  description: 'Interested in working together on software or research? Email is the fastest way to reach me.',
   email: links.email,
   form: {
     formLabel: 'Contact form',

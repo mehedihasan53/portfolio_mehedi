@@ -1,7 +1,7 @@
 export function contactParams(values, recipient) {
   const name = values.name.trim();
   const email = values.email.trim();
-  const subject = values.subject.trim();
+  const subject = values.subject.trim() || 'Portfolio inquiry';
   // Support the live EmailJS Contact Us template and the original custom fields.
   return {
     name,
