@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { researchProjects } from '../../data/projects.js';
+import { researchProjects, detailPath } from '../../data/projects.js';
 import { heroContent } from '../../data/siteContent.js';
 import Reveal from '../ui/Reveal.jsx';
 
@@ -50,7 +50,7 @@ export default function Research() {
     <section id="research">
       <h2>Research and publication</h2>
       <div className="journal">{paper.journalName} · {paper.volumeIssuePages}</div>
-      <Reveal as="h3">{paper.title}</Reveal>
+      <Reveal as="h3"><a href={detailPath(paper)}>{paper.title}</a></Reveal>
       <p className="authors">{paper.authors.map((author, index) => (
         <span key={author}>{index > 0 && ' · '}{author === heroContent.name ? <strong>{author}</strong> : author}</span>
       ))}</p>

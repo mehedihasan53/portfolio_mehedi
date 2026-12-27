@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { actionsFor } from '../../data/projects.js';
+import { actionsFor, detailPath } from '../../data/projects.js';
 import { labels } from '../../data/siteContent.js';
 import Button from './Button.jsx';
 import Chip from './Chip.jsx';
@@ -62,6 +62,7 @@ export default function ProjectModal({ project, onClose }) {
             {project.status && <p className="sm">{project.status}</p>}
             <h3 id={`dialog-title-${project.id}`} style={{ fontSize: 28, margin: '6px 0 8px' }}>{project.title}</h3>
             <p className="muted" style={{ margin: 0 }}>{project.description}</p>
+            {project.privacy !== 'private' && <a className="text-link" href={detailPath(project)}>Open project page →</a>}
             {project.note && <p>{project.note}</p>}
             {project.study && (
               <dl className="study-notes">

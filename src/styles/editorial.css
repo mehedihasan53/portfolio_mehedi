@@ -28,6 +28,7 @@ section summary:hover,.document a:hover,footer a:hover,#education a:hover { colo
 .exhibit[data-project=pawmart] .exhibit-image { grid-column:1;grid-row:1; }
 .plate { font-size:clamp(56px,8vw,140px);line-height:.85;font-weight:800;letter-spacing:-.085em;color:var(--accent);align-self:start;transition:color .3s; }
 .project-copy { min-width:0; }
+.project-copy h3 a:is(:hover,:focus-visible),#research h3 a:is(:hover,:focus-visible) {color:var(--accent)}
 .project-copy h3 { font-size:clamp(30px,3vw,54px);line-height:1.04;letter-spacing:-.05em;margin:10px 0 16px;max-width:28ch;text-wrap:balance; }
 .exhibit:nth-of-type(-n+2) h3 { font-size:clamp(40px,4.1vw,74px); }
 .project-copy details { max-width:640px;border-block:1px solid var(--line); }

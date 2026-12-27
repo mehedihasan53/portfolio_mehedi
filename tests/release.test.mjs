@@ -2,7 +2,7 @@ import test from 'node:test';
 import { contactParams } from '../src/data/contactParams.js';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { actionsFor, artworkFor, featuredProjects, researchProjects } from '../src/data/projects.js';
+import { actionsFor, artworkFor, detailPath, featuredProjects, researchProjects } from '../src/data/projects.js';
 
 const read = file => readFileSync(file, 'utf8');
 const domain = 'https://mehedi-hasan-emon.vercel.app/';
@@ -120,6 +120,29 @@ test('SEO and publication data agree with the production build', () => {
   assert.ok(read('dist/robots.txt').includes(domain + 'sitemap.xml'));
   assert.ok(read('dist/sitemap.xml').includes('<loc>' + domain + '</loc>'));
   for (const file of ['favicon.svg','og-image.jpg']) assert.ok(existsSync('dist/' + file));
+});
+
+test('each public detail page is discoverable without JavaScript and has its own canonical URL', () => {
+  const home = read('dist/index.html');
+  const sitemap = read('dist/sitemap.xml');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  const pages = [...featuredProjects, ...researchProjects].filter(item => item.privacy !== 'private');
+  assert.deepEqual(urls, [domain, ...pages.map(item => new URL(detailPath(item), domain).href)]);
+  const titles = new Set();
+  for (const item of pages) {
+    const path = detailPath(item);
+    const url = new URL(path, domain).href;
+    const html = read('dist' + path + '.html');
+    assert.ok(home.includes('href="' + path + '"'));
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    assert.ok(html.includes('property="og:url" content="' + url + '"'));
+    assert.ok(html.includes('<h1>' + item.title + '</h1>'));
+    assert.doesNotMatch(html, /noindex/i);
+    const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
+    assert.equal(graph.url, url);
+    titles.add(graph.name);
+  }
+  assert.equal(titles.size, pages.length);
 });
 
 test('published files exclude preview code, private repository links and secret patterns', () => {

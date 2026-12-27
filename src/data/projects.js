@@ -23,6 +23,7 @@ export const featuredProjects = [
     priority: 1,
     focus: 'Shopping and fulfillment',
     title: 'MHE Store',
+    searchTitle: 'MHE Store – Next.js E-commerce in Bangladesh',
     category: 'Full-Stack E-commerce Platform',
     privacy: 'public',
     status: 'Live',
@@ -71,6 +72,7 @@ export const featuredProjects = [
     privacy: 'public',
     status: 'Live',
     title: 'Blood Donation Platform',
+    searchTitle: 'BloodConnect – Blood Donor Search in Bangladesh',
     category: 'Full-Stack Healthcare Platform',
     description: 'BloodConnect connects people seeking blood in Bangladesh with registered donors and gives volunteers a shared place to track requests.',
     screenshots: [{ src: '/images/projects/bloodconnect-ui.jpg', width: 1360, alt: 'BloodConnect homepage with a donation illustration and links to register or search for donors' }],
@@ -106,6 +108,7 @@ export const featuredProjects = [
     privacy: 'public',
     status: 'Live',
     title: 'PawMart',
+    searchTitle: 'PawMart – Pet Adoption and Shopping',
     category: 'Full-Stack Adoption and E-commerce Platform',
     description: 'PawMart brings pet adoption and shopping together so families can find a pet and the supplies they need in one catalogue.',
     screenshots: [{ src: '/images/projects/pawmart-ui.jpg', width: 1860, alt: 'PawMart’s dark homepage with an adoption banner and a Browse Pets button' }],
@@ -152,6 +155,7 @@ export const featuredProjects = [
     priority: 5,
     focus: 'German master’s applications',
     title: 'UniPilot',
+    searchTitle: 'UniPilot – German University Application Tracker',
     category: 'University application tracker',
     privacy: 'restricted',
     liveUrl: uniPilotHomepage,
@@ -185,6 +189,7 @@ export const featuredProjects = [
 export const researchProjects = [
   {
     id: 'ultrasound-research',
+    slug: 'ultrasound-super-resolution',
     title: 'Explainable Deep Learning-Based Super-Resolution for Multi-Organ Ultrasound Image Enhancement',
     category: 'research',
     privacy: 'public',
@@ -205,6 +210,10 @@ export const researchProjects = [
     doi: '10.4236/ojrad.2026.164021',
   },
 ];
+
+export function detailPath(item) {
+  return '/' + (item.doi ? 'research' : 'projects') + '/' + item.slug;
+}
 
 export function artworkFor(item) {
   if (item.privacy === 'restricted' && ['at-taysir', 'unipilot'].includes(item.id)) {

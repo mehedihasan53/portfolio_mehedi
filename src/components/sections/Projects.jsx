@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Forms from '../workbench/Forms.jsx';
-import { featuredProjects, actionsFor, artworkFor } from '../../data/projects.js';
+import { featuredProjects, actionsFor, artworkFor, detailPath } from '../../data/projects.js';
 import useProjectModal from '../../hooks/useProjectModal.js';
 import ProjectModal from '../ui/ProjectModal.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -62,7 +62,7 @@ export default function Projects() {
               <article key={item.id} className="exhibit" data-project={item.id}>
                 <div className="project-copy">
                   <span className="tag">{item.category}</span>
-                  <h3>{item.title}</h3>
+                  <h3>{item.privacy === 'private' ? item.title : <a href={detailPath(item)}>{item.title}</a>}</h3>
                   {item.status !== 'Live' && <strong>{item.status}</strong>}
                   <p>{item.description}</p>
                   {item.verifiedFeatures.length > 0 && <ul className="feature-list">
