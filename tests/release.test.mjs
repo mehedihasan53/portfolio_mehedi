@@ -29,22 +29,28 @@ test('selection, ordering and public evidence', () => {
   for (const item of featuredProjects) {
     for (const action of actionsFor(item)) assert.equal(new URL(action.href).protocol, 'https:');
     if (item.study) {
-      assert.ok(item.caseStudyAvailable && item.repositoryUrl && item.liveUrl);
+      assert.ok(item.caseStudyAvailable && (item.repositoryUrl || item.privateSource) && item.liveUrl);
       assert.ok(existsSync('dist' + artworkFor(item).src));
     }
   }
+});
+
+test('MHE Store keeps its source private and offers only the live demo', () => {
+  const store = featuredProjects[0];
+  assert.equal(store.privateSource, true);
+  assert.equal(store.repositoryUrl, null);
+  assert.deepEqual(actionsFor(store).map(action => action.href), [store.liveUrl]);
 });
 
 test('project details link to the correct public GitHub client and server', () => {
   const repos = {
     bloodconnect: ['blood-donation-client', 'blood-donation-server'],
     pawmart: ['A10_PawMart_Client', 'A10_PawMart_Server'],
-    'mhe-store': ['ecommerce-next'],
   };
   for (const item of featuredProjects) {
     const links = actionsFor(item).filter(action => new URL(action.href).hostname === 'github.com');
     assert.deepEqual(links, (repos[item.id] ?? []).map((name, index) => ({
-      label: item.id === 'mhe-store' ? 'Source code ↗' : index === 0 ? 'GitHub Client ↗' : 'GitHub Server ↗',
+      label: index === 0 ? 'GitHub Client ↗' : 'GitHub Server ↗',
       href: 'https://github.com/mehedihasan53/' + name,
     })));
   }
@@ -89,6 +95,7 @@ test('published files exclude preview code, private repository links and secret 
     assert.doesNotMatch(file, /design-preview|\.env|\.map$/i);
     if (!/\.(js|html|css|xml|svg)$/.test(file)) continue;
     const content = read('dist/' + file);
+    assert.doesNotMatch(content, /github\.com\/mehedihasan53\/ecommerce-next/i);
     assert.ok(!/design-preview|github\.com\/mehedihasan53\/unipilot|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36}|sk_live_[a-zA-Z0-9]{16}/i.test(content), file);
   }
 });

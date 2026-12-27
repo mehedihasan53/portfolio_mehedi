@@ -95,13 +95,16 @@ export default function ProjectModal({ project, onClose }) {
                 {project.tech.map((item) => <Chip key={item}>{item}</Chip>)}
               </div>
             )}
-            {actions.length > 0 && (
+            {(actions.length > 0 || project.privateSource) && (
               <div className="cta" style={{ margin: 0 }}>
                 {actions.map(({ href, label }, index) => (
                   <Button key={href} href={href} primary={index === 0} target="_blank" rel="noopener noreferrer">
                     {label}
                   </Button>
                 ))}
+                {project.privateSource && (
+                  <span className="chip">Source Code Private <span aria-hidden="true">🔒</span></span>
+                )}
               </div>
             )}
           </div>

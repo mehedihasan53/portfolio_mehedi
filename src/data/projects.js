@@ -45,7 +45,7 @@ export const featuredProjects = [
       'SMS verification, online payments, courier dispatch and customer notifications require separate provider setup.',
     ],
     liveUrl: 'https://mhe-store.vercel.app/',
-    repositoryUrl: 'https://github.com/mehedihasan53/ecommerce-next',
+    privateSource: true,
   },
   {
     id: 'bloodconnect',
