@@ -15,16 +15,24 @@ h2{font-weight:670;letter-spacing:-.045em}
 .identity .lead{max-width:39ch;margin:12px 0 24px}
 .identity .cta{margin-top:0}
 .identity .btn{min-height:48px;padding-inline:24px}
-.hero.engineered .portrait-stage{width:min(61%,44svh,462px);margin:0 auto;isolation:isolate}
+.hero.engineered .portrait-stage{width:min(88%,74svh,570px);aspect-ratio:1.04;margin:0 auto;isolation:isolate}
+.portrait-stage::before{
+  content:'';position:absolute;inset:-7% -16% -3%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 31% 44% at 68% 45%,#e4642929,transparent 100%),
+    radial-gradient(ellipse 32% 42% at 33% 57%,#53759a24,transparent 100%);
+}
 .portrait-print{transform:none;background:transparent;box-shadow:none;animation:none;z-index:1}
 .portrait-front{
-  position:absolute;inset:0 -6%;backface-visibility:hidden;
-  filter:drop-shadow(0 12px 13px #260e032b);
+  position:absolute;inset:-6% 0 0;backface-visibility:hidden;
+  mask-image:linear-gradient(to bottom,black 73%,#000e 80%,#0004 93%,transparent);
 }
-.portrait-front svg,.portrait-cutout{position:absolute;inset:0;width:100%;height:100%}
-.portrait-cutout{clip-path:url(#portrait-base)}
+.portrait-cutout{
+  position:absolute;inset:0;
+  filter:drop-shadow(2px -1px 2px #ff853f70) drop-shadow(5px -3px 10px #f961111f);
+}
 .portrait-cutout img{
-  inset:auto auto 0 -8%;width:116%;height:auto;
+  inset:auto auto 0 -2%;width:104%;height:auto;
   clip-path:url(#portrait-edge);
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
 }
@@ -32,7 +40,6 @@ h2{font-weight:670;letter-spacing:-.045em}
 .print-back{padding:18% 10% 12%;font:600 clamp(18px,1.8vw,31px)/1.12 var(--serif)}
 .print-back small{display:block;margin-top:14px;line-height:1.5}
 .forms{position:relative;width:100%;aspect-ratio:1;pointer-events:none;overflow:clip}
-.portrait-stage .forms{position:absolute;left:50%;top:51%;width:162%;transform:translate(-50%,-50%);z-index:-1}
 .portrait-hint { display:none; }
 @media (pointer:coarse) {
   .hero.engineered .portrait-stage:has(.portrait-hint) { margin-bottom:28px; }
@@ -99,7 +106,7 @@ h2{font-weight:670;letter-spacing:-.045em}
   .hero.engineered .signature h1 span{display:inline}
   .signature .location{justify-content:center;font-size:12px;margin:0 0 10px}
   .location::before{width:20px}
-  .hero.engineered .portrait-stage{grid-area:2/1;width:min(55%,30svh,258px);min-width:148px;margin:8px auto}
+  .hero.engineered .portrait-stage{grid-area:2/1;width:min(73%,33svh,310px);min-width:168px;margin:8px auto}
   .identity{grid-area:3/1;max-width:100%;text-align:center}
   .identity .lead{margin:10px auto 16px;line-height:1.45}
   .identity .cta{margin:auto;max-width:370px}

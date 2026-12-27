@@ -1,4 +1,3 @@
-import Forms from '../workbench/Forms.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import avatar from '../../assets/images/avatar.jpg';
 import { heroContent } from '../../data/siteContent.js';
@@ -21,7 +20,6 @@ function Portrait() {
 
   return (
     <div className="portrait-stage">
-      <Forms />
       {/* Trim the pale background inside the soft mask, in the original 800 × 1000 coordinates. */}
       <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
         <defs>
@@ -60,19 +58,6 @@ function Portrait() {
         }}>
         <span className="print-sheet">
           <span className="portrait-front">
-            <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="portrait-amber" x1="0" y1="0" x2=".85" y2="1">
-                  <stop stopColor="#ffe1b4" />
-                  <stop offset=".5" stopColor="#ffa358" />
-                  <stop offset="1" stopColor="var(--orange)" />
-                </linearGradient>
-                <clipPath id="portrait-base" clipPathUnits="objectBoundingBox">
-                  <path transform="scale(.0025 .002)" d="M0 0H400V322 Q400 414 321 438 L150 489 Q53 518 31 421 L0 288Z" />
-                </clipPath>
-              </defs>
-              <path fill="url(#portrait-amber)" d="M0 288 C0 188 46 119 130 96 L251 65 Q342 42 372 145 L400 322 Q400 414 321 438 L150 489 Q53 518 31 421Z" />
-            </svg>
             <span className="portrait-cutout">
               <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
             </span>
