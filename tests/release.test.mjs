@@ -76,6 +76,16 @@ test('private and restricted records fail closed', () => {
   assert.deepEqual(actionsFor(pilot).map(a => a.href), ['https://unipilot-neon.vercel.app']);
 });
 
+test('research results cover each organ once and use the published model names', () => {
+  const [paper] = researchProjects;
+  assert.deepEqual(paper.results.map(row => row[0]).sort(), ['Breast', 'Carotid', 'Kidney', 'Liver', 'Thyroid']);
+  for (const [, model, psnr, ssim] of paper.results) {
+    assert.ok(paper.tech.includes(model));
+    assert.match(psnr, /^\d+\.\d{3}$/);
+    assert.match(ssim, /^0\.\d{4}$/);
+  }
+});
+
 test('SEO and publication data agree with the production build', () => {
   const html = read('dist/index.html');
   const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];

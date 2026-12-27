@@ -24,11 +24,15 @@ export default function Education() {
               <div><span className="tag">{item.label}</span><strong>{item.institution}</strong></div>
             </div>
             <h3>{item.title}</h3><p>{item.details}</p>
-            <details><summary>Coursework</summary><p>{item.description}</p><p>{item.areas.join(' · ')}</p>{item.additional && <p>{item.additional}</p>}</details>
+            <details>
+              <summary>{item.additional ? 'Coursework and background' : 'Coursework'}</summary>
+              <p>{item.areas.join(' · ')}</p>
+              {item.additional && <p>{item.additional}</p>}
+            </details>
           </Reveal>
         ))}</div>
         <div className="honors">
-          <article><span className="tag">{paper.year} · Publication</span><h3><a href="#research">{paper.journalName} ↗</a></h3><p>{paper.title}</p></article>
+          <article><span className="tag">{paper.year} · Publication</span><h3><a href={'https://doi.org/' + paper.doi}>{paper.journalName} ↗</a></h3><p>{paper.title}</p></article>
           {experience.awards.map(item => <article key={item.title}><span className="tag">{item.label}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}
         </div>
       </div>

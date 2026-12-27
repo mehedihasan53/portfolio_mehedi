@@ -16,15 +16,15 @@ const experience = {
   awardsTitle: 'HONOURS AND AWARDS',
   awards: [
     {
-      label: 'Contest participation',
+      label: 'Honorable Mention',
       title: 'ICPC Asia Dhaka Preliminary 2024',
-      description: 'Participated in this competitive programming contest, solving algorithmic problems in C++ under time pressure.',
+      description: 'Represented City University in the online preliminary round, solving algorithmic problems in C++.',
       skills: ['C++', 'Problem Solving', 'Algorithms'],
     },
     {
-      label: '[ 06/2024 ] City University',
+      label: 'June 2024 · City University',
       title: '1st Place – Accident Alert Detection System',
-      description: 'Awarded 1st place for an academic Accident Alert Detection System project developed as part of the System Analysis and Design course. Worked on the microcontroller, sensors, alcohol detection, an ignition interlock concept, and alert system as part of the project team.',
+      description: 'Our team won first place in the System Analysis and Design course for an emergency alert prototype.',
       skills: ['Hardware', 'Teamwork'],
     },
   ],

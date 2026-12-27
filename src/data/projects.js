@@ -33,6 +33,12 @@ export const featuredProjects = [
       solution: 'Each order keeps its items, totals, delivery details and status history together. Customers can track progress while staff manage fulfillment from a separate dashboard.',
       contribution: 'I built the bilingual storefront with Next.js and TypeScript, connected checkout to the Node.js API and developed the staff tools for orders and inventory.',
       challenge: 'A coupon or a change of delivery area can change the amount due at the door. The checkout applies discounts and delivery rates before saving the final total with the order.',
+      engineering: [
+        ['Architecture', 'Next.js renders the Bangla and English storefront. A Node.js API handles pricing, delivery and order creation. The app supports SQLite locally and PostgreSQL through Prisma.'],
+        ['Order history', 'The order stores its line items, delivery details and final total. Staff can update fulfillment status while shoppers follow those changes without creating an account.'],
+        ['Access control', 'Guest checkout stays open to shoppers. Staff and admin roles control access to fulfillment, inventory and store settings.'],
+        ['Testing', 'Node.js tests cover order flows and provider integrations. Playwright exercises navigation, responsive layouts and touch interactions.'],
+      ],
     },
     tech: ['Next.js', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Prisma', 'SQLite', 'Tailwind CSS', 'JavaScript', 'Playwright'],
     verifiedFeatures: [
@@ -57,6 +63,10 @@ export const featuredProjects = [
       solution: 'BloodConnect pairs a location and blood group search with a shared request history. Each role has a dashboard for the tasks it handles.',
       contribution: 'I developed the React client and Node.js API and implemented role-based access for donors, volunteers and administrators.',
       challenge: 'The interface and API need to agree on who can change a request. Firebase token checks protect API calls while the dashboards separate the available actions.',
+      engineering: [
+        ['Finding a donor', 'Visitors can page through pending requests. Signed-in users can narrow their donor search by blood group, district and upazila.'],
+        ['Coordinating requests', 'Donors, volunteers and administrators work from the same request history. The React dashboards expose the actions available to each role.'],
+      ],
     },
     privacy: 'public',
     status: 'Live',
@@ -88,6 +98,10 @@ export const featuredProjects = [
       solution: 'A shared catalogue leads to individual listings with adoption or order forms. Users can return to their dashboard to review activity.',
       contribution: 'I built the responsive marketplace with React and Tailwind CSS, connected it to Express and MongoDB, and implemented authentication and protected routes.',
       challenge: 'Listings, orders and administrator actions all need distinct views. Category filters narrow the catalogue while account-specific screens separate personal and administrative work.',
+      engineering: [
+        ['Listing flow', 'Free adoption is a catalogue filter. Opening a pet listing leads to an adoption form, while supplies follow the purchase flow.'],
+        ['Account access', 'Firebase supports email and Google sign-in. Protected React routes lead to listing management and order history backed by Express and MongoDB.'],
+      ],
     },
     privacy: 'public',
     status: 'Live',
@@ -175,7 +189,14 @@ export const researchProjects = [
     category: 'research',
     privacy: 'public',
     year: 2026,
-    artwork: { src: '/images/projects/ultrasound-research.jpg', alt: 'Ultrasound imaging equipment' },
+    // Tables 3–7. Both peak metrics belong to the model selected by peak PSNR.
+    results: [
+      ['Kidney', 'SwinIR', '34.539', '0.9364'],
+      ['Liver', 'ESRGAN', '35.563', '0.9380'],
+      ['Breast', 'ESRGAN', '32.103', '0.9017'],
+      ['Carotid', 'Real-ESRGAN', '39.464', '0.9694'],
+      ['Thyroid', 'Real-ESRGAN', '38.508', '0.9565'],
+    ],
     description: 'We compared five deep learning models for medical image super-resolution across breast, liver, kidney, carotid and thyroid ultrasound images. We measured image quality with PSNR and SSIM and used Grad-XAI and SHAP to examine how the models enhanced the images.',
     tech: ['EDSR', 'RCAN', 'ESRGAN', 'Real-ESRGAN', 'SwinIR', 'Explainable AI'],
     authors: ['Md. Sajib Miah', 'Mehedi Hasan Emon', 'Rakibul Hasan', 'Sraboni Ghosh Joya'],

@@ -31,19 +31,23 @@
 .expertise dt button[aria-pressed=true] {color:var(--accent)}
 #research h3 {font:610 clamp(28px,4.2vw,68px)/1.07 var(--serif);max-width:35ch;letter-spacing:-.036em}
 #research .journal {border-top:1px solid var(--line);padding-top:16px}
-.resolution {position:relative;isolation:isolate;overflow:hidden}
-.resolution .soft-copy {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-.soft-copy img {filter:blur(5px);transform:scale(1.07)}
-.resolution span {
-  position:absolute;top:50%;left:clamp(21px,var(--split),100% - 21px);
-  transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;
-  font:700 22px var(--sans);color:var(--accent-ink);background:var(--accent);border-radius:50%;
+.authors strong {color:var(--text);font-weight:700}
+.study-results {margin:0 0 32px}
+.study-results table {width:100%;border-collapse:collapse;font-size:clamp(14px,1.1vw,17px);font-variant-numeric:tabular-nums}
+.study-results caption {font-size:21px;font-weight:700;text-align:left;margin-bottom:14px}
+.study-results :is(td,th) {text-align:left;padding:14px 5px;border-bottom:1px solid var(--line)}
+.study-results thead {background:var(--bg2)}
+.study-results tr > :nth-child(n+3) {text-align:right}
+.study-results td:nth-child(3) {color:var(--accent);font-weight:700}
+.study-results figcaption {margin-top:14px;color:var(--muted);font-size:14px;line-height:1.55}
+.study-results a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.engineering-notes {border-block:1px solid var(--line)}
+.engineering-notes summary {font-size:18px;color:var(--accent)}
+.engineering-notes .study-notes {margin:0}
+@media(max-width:480px) {
+  .study-results table {font-size:clamp(12px,3.6vw,14px)}
+  .study-results :is(td,th) {padding:12px 2px}
 }
-.resolution::after {content:'';position:absolute;inset:0 auto 0 var(--split);width:2px;background:var(--accent);pointer-events:none}
-.resolution span {z-index:1;pointer-events:none}
-.resolution input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
-.resolution:focus-within {outline:3px solid var(--accent);outline-offset:4px}
-.comparison-key {display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
 #education .qualifications {padding:0;border:0;background:none;display:grid;gap:22px;align-content:start}
 #education .qualifications article:nth-child(n) {
   padding:clamp(20px,2.2vw,38px);border:1px solid var(--line);
@@ -58,12 +62,10 @@
 #education .qualifications summary {border-top:1px solid var(--line);padding-bottom:0}
 @media(prefers-reduced-motion:no-preference) {
   .skill-intro[data-revealed=true] .skill-stack span {animation:unfold .85s var(--ease)}
-  .research-photo[data-revealed=true] .resolution {animation:scan-in 1s var(--ease)}
   .qualifications article:hover svg {transform:perspective(220px) rotateY(-24deg) rotateZ(-5deg)}
   .credential svg {transition:transform .4s var(--ease)}
 }
 @keyframes unfold {from {transform:rotateX(68deg) rotateZ(-12deg)}}
-@keyframes scan-in {from {clip-path:inset(0 94% 0 0)} to {clip-path:inset(0)}}
 @media(max-width:960px) {
   .skill-intro {display:flex;align-items:center;justify-content:space-between;top:calc(var(--bar-height) + env(safe-area-inset-top,0px));z-index:2;background:var(--bg);padding-block:10px}
   .expertise button {scroll-margin-top:130px}

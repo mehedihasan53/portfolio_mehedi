@@ -73,6 +73,16 @@ export default function ProjectModal({ project, onClose }) {
                 }).map(([label, copy]) => <div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}
               </dl>
             )}
+            {project.study?.engineering && (
+              <details className="engineering-notes">
+                <summary>How it works</summary>
+                <dl className="study-notes">
+                  {project.study.engineering.map(([label, copy]) => (
+                    <div key={label}><dt>{label}</dt><dd>{copy}</dd></div>
+                  ))}
+                </dl>
+              </details>
+            )}
             {project.verifiedFeatures?.length > 0 && <h4>Key features</h4>}
             {project.verifiedFeatures?.length > 0 && (
               <ul>{project.verifiedFeatures.map((feature) => <li key={feature}>{feature}</li>)}</ul>

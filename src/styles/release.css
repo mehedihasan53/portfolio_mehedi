@@ -36,7 +36,6 @@ body::before,.nav .links.open { background:var(--bg); }
 figure {margin:0}
 figcaption {font-size:13px;color:var(--muted);margin:8px 0 20px}
 .study figcaption {padding-inline:18px}
-.research-photo img {display:block;width:100%;height:auto;max-height:300px;object-fit:cover}
 #education .spread {gap:5vw;align-items:stretch}
 #education .qualifications {background:var(--surface);border-top:5px solid var(--accent);padding:clamp(20px,3vw,52px)}
 #education .qualifications article:first-child {border:0;padding-top:0}

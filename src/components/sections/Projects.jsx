@@ -59,7 +59,11 @@ export default function Projects() {
                   {item.verifiedFeatures.length > 0 && <ul className="feature-list">
                     {item.verifiedFeatures.slice(0, 2).map(feature => <li key={feature}>{feature}</li>)}
                   </ul>}
-                  {item.privacy === 'public' && <p className="stack-note">{item.tech.slice(0, 5).join(' · ')}</p>}
+                  {item.privacy === 'public' && (
+                    <ul className="stack-note" aria-label="Core technologies">
+                      {item.tech.slice(0, 5).map(name => <li key={name}>{name}</li>)}
+                    </ul>
+                  )}
                   {item.privacy === 'private' ? (
                     <details>
                       <summary>Technology and planned modules</summary>
