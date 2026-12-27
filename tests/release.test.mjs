@@ -92,6 +92,19 @@ test('research results cover each organ once and use the published model names',
   }
 });
 
+test('built page includes initial content, responsive images and styles before JavaScript runs', () => {
+  const html = read('dist/index.html');
+  assert.match(html, /<h1>Mehedi /);
+  assert.match(html, /<style>[^]*?\.portrait-stage/);
+  assert.doesNotMatch(html, /\/src\/assets\//);
+  for (const project of featuredProjects) {
+    const shot = artworkFor(project) ?? project.illustration;
+    const preview = shot.src.replace(/\.jpg$/, '-800.webp');
+    assert.ok(existsSync('dist' + preview));
+    assert.ok(html.includes(preview + ' 800w, ' + shot.src + ' ' + shot.width + 'w'));
+  }
+});
+
 test('SEO and publication data agree with the production build', () => {
   const html = read('dist/index.html');
   const graph = JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'];

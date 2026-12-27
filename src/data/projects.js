@@ -27,7 +27,7 @@ export const featuredProjects = [
     privacy: 'public',
     status: 'Live',
     description: 'MHE Store lets shoppers in Bangladesh browse in Bangla or English, order without an account and pay on delivery.',
-    screenshots: [{ src: '/images/projects/mhe-store-ui.jpg', alt: 'MHE Store homepage featuring Arc One headphones, a 3D preview option and product categories' }],
+    screenshots: [{ src: '/images/projects/mhe-store-ui.jpg', width: 1440, alt: 'MHE Store homepage featuring Arc One headphones, a 3D preview option and product categories' }],
     study: {
       problem: 'Guest shoppers need to follow an order after checkout. Store staff need to see what was promised, how much to collect and where to deliver it.',
       solution: 'Each order keeps its items, totals, delivery details and status history together. Customers can track progress while staff manage fulfillment from a separate dashboard.',
@@ -73,7 +73,7 @@ export const featuredProjects = [
     title: 'Blood Donation Platform',
     category: 'Full-Stack Healthcare Platform',
     description: 'BloodConnect connects people seeking blood in Bangladesh with registered donors and gives volunteers a shared place to track requests.',
-    screenshots: [{ src: '/images/projects/bloodconnect-ui.jpg', alt: 'BloodConnect homepage with a donation illustration and links to register or search for donors' }],
+    screenshots: [{ src: '/images/projects/bloodconnect-ui.jpg', width: 1360, alt: 'BloodConnect homepage with a donation illustration and links to register or search for donors' }],
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Firebase Authentication', 'JWT'],
     verifiedFeatures: [
       'Browse pending blood requests page by page.',
@@ -108,7 +108,7 @@ export const featuredProjects = [
     title: 'PawMart',
     category: 'Full-Stack Adoption and E-commerce Platform',
     description: 'PawMart brings pet adoption and shopping together so families can find a pet and the supplies they need in one catalogue.',
-    screenshots: [{ src: '/images/projects/pawmart-ui.jpg', alt: 'PawMart’s dark homepage with an adoption banner and a Browse Pets button' }],
+    screenshots: [{ src: '/images/projects/pawmart-ui.jpg', width: 1860, alt: 'PawMart’s dark homepage with an adoption banner and a Browse Pets button' }],
     tech: ['React', 'React Router', 'Tailwind CSS', 'Firebase Authentication', 'Node.js', 'Express.js', 'MongoDB'],
     verifiedFeatures: [
       'Search for pets, food and accessories, or filter for free adoption.',
@@ -126,7 +126,7 @@ export const featuredProjects = [
   },
   {
     id: 'at-taysir',
-    screenshots: [{ src: '/images/projects/at-taysir-home.jpg', alt: 'At-Taysir Hifz Madrasa’s Bengali homepage with the school emblem, admissions and class information' }],
+    screenshots: [{ src: '/images/projects/at-taysir-home.jpg', width: 1280, alt: 'At-Taysir Hifz Madrasa’s Bengali homepage with the school emblem, admissions and class information' }],
     priority: 4,
     focus: 'Admissions and academics',
     title: 'At-Taysir Hifz Madrasa Management System',
@@ -148,7 +148,7 @@ export const featuredProjects = [
   },
   {
     id: 'unipilot',
-    screenshots: [{ src: '/images/projects/unipilot-home.jpg', alt: 'UniPilot’s Bengali dashboard with a Berlin skyline, application totals and a university or programme search field' }],
+    screenshots: [{ src: '/images/projects/unipilot-home.jpg', width: 1536, alt: 'UniPilot’s Bengali dashboard with a Berlin skyline, application totals and a university or programme search field' }],
     priority: 5,
     focus: 'German master’s applications',
     title: 'UniPilot',
@@ -168,7 +168,7 @@ export const featuredProjects = [
   },
   {
     id: 'accident-alert',
-    illustration: { src: '/images/projects/accident-alert.jpg', alt: 'Illustrative sensor wiring, not the original team prototype' },
+    illustration: { src: '/images/projects/accident-alert.jpg', width: 1200, alt: 'Illustrative sensor wiring, not the original team prototype' },
     priority: 6,
     focus: 'Emergency alerts',
     privacy: 'public',

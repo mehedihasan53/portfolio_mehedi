@@ -29,17 +29,17 @@ function applyTheme(theme) {
 }
 
 export default function useTheme() {
-  const [theme, setTheme] = useState(() => getSavedTheme() || getSystemTheme());
+  const [theme, setTheme] = useState('light');
   const userSelectedTheme = useRef(false);
 
   useEffect(() => {
+    setTheme(getSavedTheme() || getSystemTheme());
     const mediaQuery = window.matchMedia(COLOR_SCHEME_QUERY);
     const syncSystemTheme = (event) => {
       if (getSavedTheme() || userSelectedTheme.current) return;
       const systemTheme = event.matches ? 'dark' : 'light';
       setTheme(systemTheme);
-      document.documentElement.removeAttribute('data-theme');
-      updateThemeColor(systemTheme);
+      applyTheme(systemTheme);
     };
 
     if (mediaQuery.addEventListener) {

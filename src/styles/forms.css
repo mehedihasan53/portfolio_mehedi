@@ -71,7 +71,7 @@ h2{font-weight:670;letter-spacing:-.045em}
 .portrait-cutout img{
   inset:auto auto 2% -6%;width:112%;height:auto;
   clip-path:url(#portrait-edge);
-  mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
+  mask:url('../assets/images/portrait-mask-1122.webp') center bottom / 97% 99% no-repeat;
 }
 /* Keep the navy jacket visible through the lower corners of the light glass. */
 :root[data-theme=light] .portrait-glass{
@@ -92,6 +92,12 @@ h2{font-weight:670;letter-spacing:-.045em}
   pointer-events:none;
 }
 :root[data-theme=light] .portrait-cutout img{bottom:0}
+@media (max-width:600px) and (max-resolution:2dppx) {
+  .portrait-cutout img{mask-image:url('../assets/images/portrait-mask-480.webp')}
+  :root[data-theme=light] .portrait-front::after{
+    background-image:linear-gradient(transparent,rgb(126 149 174 / 35%)),url('../assets/images/hero-portrait-480.webp')
+  }
+}
 .print-sheet,.print-back{border-radius:inherit}
 @media (prefers-reduced-motion:no-preference){
   .portrait-scene{

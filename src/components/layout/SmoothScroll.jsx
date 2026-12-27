@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useEffect, useSyncExternalStore } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
 
 function SectionNavigation() {
@@ -57,8 +56,14 @@ function SectionNavigation() {
   return null;
 }
 
+const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)');
+function subscribe(callback) {
+  reducedMotion.addEventListener('change', callback);
+  return () => reducedMotion.removeEventListener('change', callback);
+}
+
 export default function SmoothScroll({ children }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useSyncExternalStore(subscribe, () => reducedMotion.matches, () => false);
 
   if (shouldReduceMotion) return <><SectionNavigation />{children}</>;
 

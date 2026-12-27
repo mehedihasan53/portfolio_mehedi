@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import avatar from '../../assets/images/hero-portrait.webp';
+import mobileAvatar from '../../assets/images/hero-portrait-480.webp';
 import '../../styles/portrait-tokens.css';
 import { heroContent } from '../../data/siteContent.js';
 import experience from '../../data/experience.js';
@@ -91,9 +92,10 @@ function Portrait() {
           }}>
           <span className="print-sheet">
             <span className="portrait-front">
-              <span className="portrait-cutout">
+              <picture className="portrait-cutout">
+                <source media="(max-width: 600px) and (max-resolution: 2dppx)" srcSet={mobileAvatar} />
                 <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
-              </span>
+              </picture>
             </span>
             <span className="print-back" aria-hidden={!turned}>
               <small>Experience</small>

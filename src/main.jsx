@@ -1,5 +1,5 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import SmoothScroll from './components/layout/SmoothScroll.jsx';
 import './styles/globals.css';
@@ -11,10 +11,14 @@ import './styles/refinements.css';
 import './styles/closing.css';
 import './styles/navbar.css';
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const portfolio = (
   <React.StrictMode>
     <SmoothScroll>
       <App />
     </SmoothScroll>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (root.hasChildNodes()) hydrateRoot(root, portfolio);
+else createRoot(root).render(portfolio);

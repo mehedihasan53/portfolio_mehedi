@@ -5,6 +5,15 @@ import useProjectModal from '../../hooks/useProjectModal.js';
 import ProjectModal from '../ui/ProjectModal.jsx';
 import Reveal from '../ui/Reveal.jsx';
 
+function ProjectThumbnail({ shot }) {
+  const preview = shot.src.replace(/\.jpg$/, '-800.webp');
+  return (
+    <img width="816" height="510" loading="lazy" decoding="async" fetchPriority="low"
+      src={shot.src} srcSet={preview === shot.src ? undefined : preview + ' 800w, ' + shot.src + ' ' + shot.width + 'w'}
+      sizes="(max-width: 760px) 81vw, (max-width: 960px) 55vw, min(31vw, 510px)" alt={shot.alt} />
+  );
+}
+
 export default function Projects() {
   const { project, openProject, closeProject } = useProjectModal();
   const gallery = useRef(null);
@@ -83,11 +92,11 @@ export default function Projects() {
                 </div>
                 {item.privacy === 'private' && item.illustration ? (
                   <div className="exhibit-image illustration">
-                    <img width="816" height="510" loading="lazy" src={item.illustration.src} alt={item.illustration.alt} />
+                    <ProjectThumbnail shot={item.illustration} />
                   </div>
                 ) : shot && <button type="button" className="exhibit-image" aria-label={(item.illustration ? caption + ' — ' : '') + 'Open ' + item.title + (item.study ? ' case study' : ' details')}
                   aria-haspopup="dialog" onClick={() => openProject(item)}>
-                  <img width="816" height="510" loading="lazy" src={shot.src} alt={shot.alt} />
+                  <ProjectThumbnail shot={shot} />
                   {item.illustration && <span className="image-note">{caption}</span>}
                 </button>}
               </article>
