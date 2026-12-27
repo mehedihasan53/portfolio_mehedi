@@ -73,6 +73,16 @@ h2{font-weight:670;letter-spacing:-.045em}
   clip-path:url(#portrait-edge);
   mask:url('../assets/images/portrait-mask.png') center bottom / 97% 99% no-repeat;
 }
+/* Keep the navy jacket visible through the lower corners of the light glass. */
+:root[data-theme=light] .portrait-glass{
+  box-shadow:0 14px 30px -10px color-mix(in srgb,var(--glass-shadow) 18%,transparent);
+}
+:root[data-theme=light] .portrait-front{
+  border-radius:inherit;
+  overflow:hidden;
+  mask-image:linear-gradient(black 85%,rgb(0 0 0 / 90%));
+}
+:root[data-theme=light] .portrait-cutout img{bottom:0}
 .print-sheet,.print-back{border-radius:inherit}
 @media (prefers-reduced-motion:no-preference){
   .portrait-scene{
