@@ -11,7 +11,6 @@ export default function ThemeToggle() {
       className="tg theme-switch"
       onClick={toggleTheme}
       aria-label={label}
-      aria-pressed={theme === 'dark'}
       title={label}
     >
       <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" aria-hidden="true">

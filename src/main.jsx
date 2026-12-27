@@ -9,6 +9,7 @@ import './styles/release.css';
 import './styles/forms.css';
 import './styles/refinements.css';
 import './styles/closing.css';
+import './styles/navbar.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

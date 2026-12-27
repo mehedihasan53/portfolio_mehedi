@@ -8,8 +8,6 @@ export const labels = {
   themeToDark: 'Light theme is on. Switch to dark theme',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
-  menuOpenIcon: '☰',
-  menuCloseIcon: '✕',
   closeIcon: '✕',
   skipToContent: 'Skip to content',
   scrollProgress: 'Page scroll progress',
