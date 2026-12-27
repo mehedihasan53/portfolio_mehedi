@@ -80,7 +80,16 @@ h2{font-weight:670;letter-spacing:-.045em}
 :root[data-theme=light] .portrait-front{
   border-radius:inherit;
   overflow:hidden;
-  mask-image:linear-gradient(black 85%,rgb(0 0 0 / 90%));
+  mask-image:linear-gradient(black 88%,rgb(0 0 0 / 96%) 92%,rgb(0 0 0 / 70%));
+}
+:root[data-theme=light] .portrait-front::after{
+  content:'';
+  position:absolute;inset:auto -6% 0;height:14%;
+  background:linear-gradient(transparent,rgb(126 149 174 / 35%)),
+    url('../assets/images/hero-portrait.webp') center bottom / 100% auto no-repeat;
+  filter:blur(4px);
+  mask-image:linear-gradient(transparent 14%,black 96%);
+  pointer-events:none;
 }
 :root[data-theme=light] .portrait-cutout img{bottom:0}
 .print-sheet,.print-back{border-radius:inherit}
