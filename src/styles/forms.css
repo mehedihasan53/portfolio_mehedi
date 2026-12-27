@@ -15,21 +15,34 @@ h2{font-weight:670;letter-spacing:-.045em}
 .identity .lead{max-width:39ch;margin:12px 0 24px}
 .identity .cta{margin-top:0}
 .identity .btn{min-height:48px;padding-inline:24px}
-.hero.engineered .portrait-stage{width:min(88%,74svh,570px);aspect-ratio:1.04;margin:0 auto;isolation:isolate}
+.hero.engineered .portrait-stage{width:min(82%,72svh,540px);aspect-ratio:1.04;margin:0 auto;isolation:isolate}
+@media (min-width:761px) and (min-height:541px){
+  .hero.engineered .portrait-stage{align-self:end}
+}
 .portrait-stage::before{
   content:'';position:absolute;inset:-7% -16% -3%;pointer-events:none;
   background:
-    radial-gradient(ellipse 31% 44% at 68% 45%,#e4642929,transparent 100%),
-    radial-gradient(ellipse 32% 42% at 33% 57%,#53759a24,transparent 100%);
+    radial-gradient(ellipse 32% 42% at 67% 53%,#f2a16030,transparent),
+    radial-gradient(ellipse 38% 37% at 41% 61%,#74604c1a,transparent);
+}
+.portrait-front::after{
+  content:'';position:absolute;inset:auto -6% 0;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,var(--line) 10% 90%,transparent);
+}
+:root[data-theme=dark] .portrait-stage::before{
+  background:
+    radial-gradient(ellipse 31% 44% at 68% 45%,#e4642924,transparent),
+    radial-gradient(ellipse 32% 42% at 33% 49%,#7199bc2b,transparent);
 }
 .portrait-print{transform:none;background:transparent;box-shadow:none;animation:none;z-index:1}
-.portrait-front{
-  position:absolute;inset:-6% 0 0;backface-visibility:hidden;
-  mask-image:linear-gradient(to bottom,black 73%,#000e 80%,#0004 93%,transparent);
+.portrait-front{position:absolute;inset:-6% 0 0;backface-visibility:hidden}
+.portrait-cutout{position:absolute;inset:0}
+:root[data-theme=dark] .portrait-front::after{display:none}
+:root[data-theme=dark] .portrait-front{
+  mask-image:radial-gradient(ellipse 125% 100% at 50% 0%,black 74%,#000d 83%,transparent 100%);
 }
-.portrait-cutout{
-  position:absolute;inset:0;
-  filter:drop-shadow(2px -1px 2px #ff853f70) drop-shadow(5px -3px 10px #f961111f);
+:root[data-theme=dark] .portrait-cutout{
+  filter:drop-shadow(3px -1px 4px #ff853f42);
 }
 .portrait-cutout img{
   inset:auto auto 0 -2%;width:104%;height:auto;
