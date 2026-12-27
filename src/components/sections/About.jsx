@@ -5,12 +5,11 @@ export default function About() {
     <section id="about" className="spread">
       <div>
         <h2>About me</h2>
-        <Reveal as="p" className="statement">I’m a software engineer from Bangladesh. I build web applications and study how AI can improve medical images.</Reveal>
+        <Reveal as="p" className="statement">I like working on both sides of a product, from the interface people use to the data behind it.</Reveal>
       </div>
       <div>
-        <p>I studied Computer Science and Engineering at City University, where I majored in software engineering. Competitive programming taught me to break a problem into smaller steps. I put that into practice in C++ at the 2024 ICPC Asia Dhaka Preliminary Contest.</p>
-        <p>At Digitex Crew, I built reusable React components for education and e-commerce, connected them to REST APIs and worked on testing and deployment.</p>
-        <p>My full-stack projects use Node.js, Express and MongoDB. In my research, I worked with three co-authors to compare five deep learning models for ultrasound enhancement and examine how they reconstruct detail.</p>
+        <p>Competitive programming taught me to break complex problems into smaller steps. I use that approach when building software for e-commerce, education and healthcare.</p>
+        <p>In MHE Store, for example, shoppers can track an order without creating an account. I connected guest checkout to the order records that staff use to manage deliveries.</p>
         <a className="text-link" href="#research">Read about my research ↓</a>
       </div>
     </section>

@@ -16,6 +16,11 @@ export default function Experience() {
                   <details open>
                     <summary>{heading}</summary>
                     <p className="muted">{role.details}</p>
+                    {role.skills && (
+                      <div className="chips">
+                        {role.skills.map(skill => <span className="chip" key={skill}>{skill}</span>)}
+                      </div>
+                    )}
                     <ul>{role.responsibilities.map(task => <li key={task}>{task}</li>)}</ul>
                   </details>
                 ) : heading}

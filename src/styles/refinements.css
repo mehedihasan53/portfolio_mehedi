@@ -14,7 +14,20 @@
   transform:translate(23%,calc(var(--layer) * 9% - 30%)) rotateX(68deg) rotateZ(-40deg);
   background:var(--accent);border-color:var(--accent);
 }
-.expertise dt button {color:inherit;font:inherit;text-align:left;padding:0;background:none;border:none;cursor:pointer}
+#about .statement {margin-bottom:0}
+#experience .timeline > li {padding-bottom:0}
+#experience .timeline .chip {margin:0}
+#experience .timeline li li::marker {color:var(--accent)}
+#experience .timeline .muted {text-wrap:balance}
+@media (max-width:480px) {
+  #experience .chips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #experience .chip {text-align:center;padding-inline:4px}
+}
+.expertise dt button {
+  display:flex;align-items:center;gap:10px;min-height:44px;margin-block:-8px;
+  color:inherit;font:inherit;text-align:left;padding:0;background:none;border:none;cursor:pointer
+}
+.expertise dt svg {flex:none}
 .expertise dt button[aria-pressed=true] {color:var(--accent)}
 #research h3 {font:610 clamp(28px,4.2vw,68px)/1.07 var(--serif);max-width:35ch;letter-spacing:-.036em}
 #research .journal {border-top:1px solid var(--line);padding-top:16px}

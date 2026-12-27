@@ -4,12 +4,12 @@ const experience = {
   roles: [
     {
       title: 'Junior Software Engineer · Digitex Crew',
-      details: 'Full-time, Remote · 1 May 2023 – 29 August 2026',
+      details: 'May 2023 – Aug 2026 · Full-time, remote',
+      skills: ['React', 'REST APIs', 'Authentication', 'Deployment'],
       responsibilities: [
-        'Built React interfaces and reusable components for e-commerce and educational applications',
-        'Integrated REST APIs, authentication, and database-backed features',
-        'Tested and debugged releases; contributed to performance improvements',
-        'Worked with database operations and deployment workflows',
+        'Built reusable React components for online stores and education platforms.',
+        'Integrated sign-in and connected React components to REST APIs to load and save data.',
+        'Tested and debugged releases, helped improve performance and supported deployments.',
       ],
     },
   ],

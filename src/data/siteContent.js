@@ -34,22 +34,22 @@ export const heroContent = {
   badge: 'Available for work',
   name: 'Mehedi Hasan Emon',
   role: 'Software Engineer',
-  introduction: 'I build full-stack applications with React and Node.js. My research explores how deep learning can improve ultrasound images.',
+  introduction: 'I build full-stack web applications with Next.js, TypeScript and Node.js. I also research how deep learning can improve ultrasound images.',
   portraitAlt: 'Portrait of Mehedi Hasan Emon',
   quickFacts: [
     { label: labels.basedIn, value: 'Bangladesh' },
     { label: labels.openTo, value: 'Software engineering and full-stack roles' },
-    { label: labels.coreStack, value: 'React · Node.js · MongoDB' },
+    { label: labels.coreStack, value: 'Next.js · TypeScript · Node.js' },
   ],
   actions: [
     { label: 'Selected work ↓', href: '#projects', primary: true },
     { label: 'Resume ↗', href: links.resume.view },
   ],
   stats: [
-    { value: '20+', label: 'Projects on GitHub', href: links.github + '?tab=repositories' },
-    { value: '3+', label: 'Years professional experience' },
-    { value: String(researchProjects.length), label: 'Research publications' },
-    { value: 'ICPC', label: 'Contest participant, 2024' },
+    { value: '20+', label: 'GitHub projects', href: links.github + '?tab=repositories' },
+    { value: '3+', label: 'Years of experience' },
+    { value: String(researchProjects.length), label: researchProjects.length === 1 ? 'Published paper' : 'Published papers' },
+    { value: 'ICPC', label: '2024 participant' },
   ],
 };
 
