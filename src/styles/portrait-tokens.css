@@ -1,0 +1,6 @@
+/* Generated with node scripts/portrait-tokens.mjs */
+.portrait-stage {
+  --radius-page: 1.75rem;
+  --radius-full: 9999px;
+  --duration-medium-max: 400ms;
+}

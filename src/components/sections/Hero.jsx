@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import avatar from '../../assets/images/avatar.jpg';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import avatar from '../../assets/images/hero-portrait.webp';
+import '../../styles/portrait-tokens.css';
 import { heroContent } from '../../data/siteContent.js';
 import experience from '../../data/experience.js';
 import Button from '../ui/Button.jsx';
@@ -8,6 +9,33 @@ import Reveal from '../ui/Reveal.jsx';
 function Portrait() {
   const [turned, setTurned] = useState(false);
   const pointerType = useRef(null);
+  const stage = useRef(null);
+
+  useEffect(() => {
+    const element = stage.current;
+    const hero = element.closest('section');
+    const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    function reset() {
+      element.style.removeProperty('--tilt-x');
+      element.style.removeProperty('--tilt-y');
+    }
+    function tilt(event) {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      element.style.setProperty('--tilt-x', `${-6 * y}deg`);
+      element.style.setProperty('--tilt-y', `${8 * x}deg`);
+    }
+    hero.addEventListener('pointermove', tilt);
+    hero.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+    return () => {
+      hero.removeEventListener('pointermove', tilt);
+      hero.removeEventListener('pointerleave', reset);
+      motion.removeEventListener('change', reset);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (!turned) return;
@@ -19,7 +47,7 @@ function Portrait() {
   }, [turned]);
 
   return (
-    <div className="portrait-stage">
+    <div className="portrait-stage" ref={stage}>
       {/* Trim the pale background inside the soft mask, in the original 800 × 1000 coordinates. */}
       <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
         <defs>
@@ -37,43 +65,48 @@ function Portrait() {
           </clipPath>
         </defs>
       </svg>
-      <button type="button" className="portrait-print" aria-pressed={turned}
-        aria-label="Show Mehedi Hasan Emon’s professional experience"
-        aria-describedby="print-description"
-        onPointerEnter={event => {
-          if (event.pointerType === 'mouse') setTurned(true);
-        }}
-        onPointerLeave={event => {
-          if (event.pointerType === 'mouse') setTurned(false);
-        }}
-        onBlur={() => setTurned(false)}
-        onPointerDown={event => {
-          // WebKit can report a touch-generated click as a mouse click.
-          pointerType.current = event.pointerType;
-        }}
-        onClick={event => {
-          if (event.detail === 0 || pointerType.current !== 'mouse') {
-            setTurned(value => !value);
-          }
-        }}>
-        <span className="print-sheet">
-          <span className="portrait-front">
-            <span className="portrait-cutout">
-              <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+      <div className="portrait-scene">
+        <span className="portrait-orb orb-large" aria-hidden="true" />
+        <span className="portrait-orb orb-small" aria-hidden="true" />
+        <span className="portrait-glass" aria-hidden="true" />
+        <button type="button" className="portrait-print" aria-pressed={turned}
+          aria-label="Show Mehedi Hasan Emon’s professional experience"
+          aria-describedby="print-description"
+          onPointerEnter={event => {
+            if (event.pointerType === 'mouse') setTurned(true);
+          }}
+          onPointerLeave={event => {
+            if (event.pointerType === 'mouse') setTurned(false);
+          }}
+          onBlur={() => setTurned(false)}
+          onPointerDown={event => {
+            // WebKit can report a touch-generated click as a mouse click.
+            pointerType.current = event.pointerType;
+          }}
+          onClick={event => {
+            if (event.detail === 0 || pointerType.current !== 'mouse') {
+              setTurned(value => !value);
+            }
+          }}>
+          <span className="print-sheet">
+            <span className="portrait-front">
+              <span className="portrait-cutout">
+                <img src={avatar} width="800" height="1000" fetchPriority="high" alt={heroContent.portraitAlt} />
+              </span>
+            </span>
+            <span className="print-back" aria-hidden={!turned}>
+              <small>Experience</small>
+              {experience.roles.map(role => <strong key={role.title}>{role.title}<small>{role.details}</small></strong>)}
             </span>
           </span>
-          <span className="print-back" aria-hidden={!turned}>
-            <small>Experience</small>
-            {experience.roles.map(role => <strong key={role.title}>{role.title}<small>{role.details}</small></strong>)}
+          <span className="portrait-hint" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
+            </svg>
+            {turned ? 'Tap to return' : 'Tap to flip'}
           </span>
-        </span>
-        <span className="portrait-hint" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6" />
-          </svg>
-          {turned ? 'Tap to return' : 'Tap to flip'}
-        </span>
-      </button>
+        </button>
+      </div>
       <span id="print-description" className="sr-only">
         {turned ? 'Return to the photograph of Mehedi Hasan Emon' : 'Show professional experience on the reverse of the portrait'}
       </span>
