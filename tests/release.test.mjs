@@ -21,9 +21,10 @@ test('EmailJS contact fields populate the live template and preserve reply detai
 
 test('selection, ordering and public evidence', () => {
   assert.deepEqual(featuredProjects.map(p => p.id), [
-    'bloodconnect', 'pawmart', 'at-taysir', 'unipilot', 'gamehub', 'accident-alert',
+    'mhe-store', 'bloodconnect', 'pawmart', 'at-taysir', 'unipilot', 'accident-alert',
   ]);
   assert.deepEqual(featuredProjects.map(p => p.priority), [1, 2, 3, 4, 5, 6]);
+  assert.equal(featuredProjects[0].liveUrl, 'https://mhe-store.vercel.app/');
   assert.equal(new Set(featuredProjects.map(p => p.slug)).size, featuredProjects.length);
   for (const item of featuredProjects) {
     for (const action of actionsFor(item)) assert.equal(new URL(action.href).protocol, 'https:');
@@ -38,19 +39,19 @@ test('project details link to the correct public GitHub client and server', () =
   const repos = {
     bloodconnect: ['blood-donation-client', 'blood-donation-server'],
     pawmart: ['A10_PawMart_Client', 'A10_PawMart_Server'],
-    gamehub: ['A9-GameHub', 'GameHub_project_sarver'],
+    'mhe-store': ['ecommerce-next'],
   };
   for (const item of featuredProjects) {
     const links = actionsFor(item).filter(action => new URL(action.href).hostname === 'github.com');
     assert.deepEqual(links, (repos[item.id] ?? []).map((name, index) => ({
-      label: index === 0 ? 'GitHub Client ↗' : 'GitHub Server ↗',
+      label: item.id === 'mhe-store' ? 'Source code ↗' : index === 0 ? 'GitHub Client ↗' : 'GitHub Server ↗',
       href: 'https://github.com/mehedihasan53/' + name,
     })));
   }
 });
 
 test('private and restricted records fail closed', () => {
-  const [, , school, pilot] = featuredProjects;
+  const [, , , school, pilot] = featuredProjects;
   assert.equal(school.privacy, 'restricted');
   assert.deepEqual(actionsFor({ ...school, privacy: 'private' }), []);
   assert.equal(artworkFor(school).src, '/images/projects/at-taysir-home.jpg');

@@ -19,9 +19,38 @@ const uniPilotHomepage = 'https://unipilot-neon.vercel.app';
 
 export const featuredProjects = [
   {
+    id: 'mhe-store',
+    priority: 1,
+    focus: 'Shopping and fulfillment',
+    title: 'MHE Store',
+    category: 'Full-Stack E-commerce Platform',
+    privacy: 'public',
+    status: 'Live',
+    description: 'MHE Store lets shoppers in Bangladesh browse in Bangla or English, order without an account and pay on delivery.',
+    screenshots: [{ src: '/images/projects/mhe-store-ui.jpg', alt: 'MHE Store homepage featuring Arc One headphones, a 3D preview option and product categories' }],
+    study: {
+      problem: 'Guest shoppers need to follow an order after checkout. Store staff need to see what was promised, how much to collect and where to deliver it.',
+      solution: 'Each order keeps its items, totals, delivery details and status history together. Customers can track progress while staff manage fulfillment from a separate dashboard.',
+      contribution: 'I built the bilingual storefront with Next.js and TypeScript, connected checkout to the Node.js API and developed the staff tools for orders and inventory.',
+      challenge: 'A coupon or a change of delivery area can change the amount due at the door. The checkout applies discounts and delivery rates before saving the final total with the order.',
+    },
+    tech: ['Next.js', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Prisma', 'SQLite', 'Tailwind CSS', 'JavaScript', 'Playwright'],
+    verifiedFeatures: [
+      'Search by category, browse galleries and preview selected products in 3D.',
+      'Track orders from checkout through delivery.',
+      'Apply coupons and calculate delivery charges at guest checkout.',
+      'Save favorites, review products and revisit past orders with a customer account.',
+      'Register, sign in or recover account access.',
+      'Manage products, inventory, orders, reports and store settings with role-based access.',
+      'SMS verification, online payments, courier dispatch and customer notifications require separate provider setup.',
+    ],
+    liveUrl: 'https://mhe-store.vercel.app/',
+    repositoryUrl: 'https://github.com/mehedihasan53/ecommerce-next',
+  },
+  {
     id: 'bloodconnect',
     slug: 'blood-donation-platform',
-    priority: 1,
+    priority: 2,
     focus: 'Donor coordination',
     study: {
       problem: 'Someone looking for blood needs to narrow the search quickly. The people coordinating a request also need to know whether it is still open.',
@@ -52,7 +81,7 @@ export const featuredProjects = [
   },
   {
     id: 'pawmart',
-    priority: 2,
+    priority: 3,
     focus: 'Adoption and shopping',
     study: {
       problem: 'Adoption and shopping share a browsing experience, but the next step differs for a pet and a product.',
@@ -84,7 +113,7 @@ export const featuredProjects = [
   {
     id: 'at-taysir',
     screenshots: [{ src: '/images/projects/at-taysir-home.jpg', alt: 'At-Taysir Hifz Madrasa’s Bengali homepage with the school emblem, admissions and class information' }],
-    priority: 3,
+    priority: 4,
     focus: 'Admissions and academics',
     title: 'At-Taysir Hifz Madrasa Management System',
     category: 'Educational Management System',
@@ -106,7 +135,7 @@ export const featuredProjects = [
   {
     id: 'unipilot',
     screenshots: [{ src: '/images/projects/unipilot-home.jpg', alt: 'UniPilot’s Bengali dashboard with a Berlin skyline, application totals and a university or programme search field' }],
-    priority: 4,
+    priority: 5,
     focus: 'German master’s applications',
     title: 'UniPilot',
     category: 'University application tracker',
@@ -121,36 +150,6 @@ export const featuredProjects = [
       'See totals for all four views and a count of matching applications above the list.',
       'Check each university, programme and submission status side by side.',
       'Read the dashboard in Bangla while keeping programme names and status labels in English.',
-    ],
-  },
-  {
-    id: 'gamehub',
-    priority: 5,
-    focus: 'Game discovery',
-    study: {
-      problem: 'Players need enough detail to choose a game, while developers need a way to keep listings up to date.',
-      solution: 'The catalogue links to individual titles with ratings, descriptions and downloads. A separate dashboard handles submissions.',
-      contribution: 'I built the responsive React browsing experience and interactive game detail pages.',
-      challenge: 'A single game record appears in two contexts. The detail route reads it by ID, while the developer collection provides editing and removal controls.',
-    },
-    privacy: 'public',
-    status: 'Live',
-    title: 'GameHub',
-    category: 'Interactive Gaming Discovery Website',
-    description: 'GameHub helps players discover mobile games through featured titles, ratings and developer credits. Developers manage their submissions in a separate dashboard.',
-    screenshots: [{ src: '/images/projects/gamehub-ui.jpg', alt: 'GameHub’s featured game carousel showing Clash of Clans and the Start Building button' }],
-    tech: ['React', 'React Router', 'Tailwind CSS', 'Firebase', 'Node.js', 'Express.js', 'MongoDB'],
-    verifiedFeatures: [
-      'Explore featured games in a rotating carousel and browse popular picks.',
-      'Compare ratings, genres, descriptions and developer credits.',
-      'Open the full catalogue to find more titles and individual game details.',
-      'Choose email or Google sign-in, with password recovery for email accounts.',
-      'Sign in to access the developer dashboard and manage game submissions.',
-    ],
-    liveUrl: 'https://voluble-heliotrope-f0aabf.netlify.app/',
-    repositoryUrl: 'https://github.com/mehedihasan53/A9-GameHub',
-    additionalRepositories: [
-      { label: 'GitHub Server ↗', href: 'https://github.com/mehedihasan53/GameHub_project_sarver' },
     ],
   },
   {

@@ -22,10 +22,10 @@ section summary:hover,.document a:hover,footer a:hover,#education a:hover { colo
   padding-block:clamp(32px,4vw,68px);border-top:1px solid var(--line);
 }
 .exhibit:has(.exhibit-image) { grid-template-columns:13% 38% 45%;column-gap:2%;align-items:center; }
+.exhibit[data-project=mhe-store] { --cover:#ffcf24; }
 .exhibit[data-project=bloodconnect] { --cover:#be2438; }
 .exhibit[data-project=pawmart] { --cover:#bd7942;grid-template-columns:45% 12% 39%; }
 .exhibit[data-project=pawmart] .exhibit-image { grid-column:1;grid-row:1; }
-.exhibit[data-project=gamehub] { --cover:#3a665d;grid-template-columns:13% 48% 35%; }
 .plate { font-size:clamp(56px,8vw,140px);line-height:.85;font-weight:800;letter-spacing:-.085em;color:var(--accent);align-self:start;transition:color .3s; }
 .project-copy { min-width:0; }
 .project-copy h3 { font-size:clamp(30px,3vw,54px);line-height:1.04;letter-spacing:-.05em;margin:10px 0 16px;max-width:28ch;text-wrap:balance; }
