@@ -1,4 +1,5 @@
 export const links = {
+  orcid: 'https://orcid.org/0009-0000-0192-9442',
   github: 'https://github.com/mehedihasan53',
   linkedIn: 'https://www.linkedin.com/in/mehedi-hasan-x3/',
   email: 'mehedihasan.codes3@gmail.com',

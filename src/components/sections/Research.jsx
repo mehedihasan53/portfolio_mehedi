@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { researchProjects, detailPath } from '../../data/projects.js';
 import { heroContent } from '../../data/siteContent.js';
+import { links } from '../../data/links.js';
+import orcidIcon from '../../assets/images/orcid-id.png';
 import Reveal from '../ui/Reveal.jsx';
 
 const models = [
@@ -52,7 +54,16 @@ export default function Research() {
       <div className="journal">{paper.journalName} · {paper.volumeIssuePages}</div>
       <Reveal as="h3"><a href={detailPath(paper)}>{paper.title}</a></Reveal>
       <p className="authors">{paper.authors.map((author, index) => (
-        <span key={author}>{index > 0 && ' · '}{author === heroContent.name ? <strong>{author}</strong> : author}</span>
+        <span key={author}>
+          {index > 0 && ' · '}
+          {author === heroContent.name ? (
+            <a className="orcid-link" href={links.orcid} target="_blank" rel="noopener noreferrer"
+              title={`View ${author}’s ORCID profile`} aria-label={`${author} — ORCID profile (opens in a new tab)`}>
+              <strong>{author}</strong>
+              <img src={orcidIcon} width="20" height="20" alt="" />
+            </a>
+          ) : author}
+        </span>
       ))}</p>
       <div className="spread">
         <div>
