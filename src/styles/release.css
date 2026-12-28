@@ -100,7 +100,6 @@ footer nav {flex-wrap:wrap}
 .signature { align-self:end; }
 .identity { align-self:start; }
 #about .workbench { width:94%; }
-#about .bench-top { left:7%;right:7%; }
 @media(max-width:760px) {
   .identity .role { text-wrap:balance; }
   .hero.engineered .signature h1 { font-weight:500;letter-spacing:-.05em; }

@@ -140,4 +140,3 @@ footer a { padding-block:12px;font-weight:700; }
 #research { --text:var(--ivory); }
 #research .btn:focus-visible, .study .x:focus-visible { outline-offset:2px; }
 .study .art { display:block; }
-@media(max-width:600px) { .bench-top { inset-inline:7%; } }

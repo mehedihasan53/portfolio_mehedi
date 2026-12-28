@@ -52,7 +52,7 @@ export default defineConfig({
       },
     },
     {
-      name: 'local-design-previews',
+      name: 'local-portfolio-pages',
       apply: 'serve',
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
@@ -65,12 +65,6 @@ export default defineConfig({
             res.setHeader('Content-Type', path.endsWith('.xml') ? 'application/xml' : 'text/html; charset=utf-8');
             res.end(page);
           } catch (error) { next(error); }
-        });
-        server.middlewares.use((req, _res, next) => {
-          if (/^\/design-preview\/[abc]\/?(?:\?|$)/.test(req.url)) {
-            req.url = '/design-preview/index.html';
-          }
-          next();
         });
       },
     },

@@ -1,6 +1,6 @@
 # Engineered by Mehedi
 
-The Phase 05 [revision brief](docs/portfolio-redesign-prompt.md) supersedes the original cover treatment. The geometric mark and wordmark, light or dark canvas and restrained serif name carry the identity. Use the original unwarped 4:5 portrait and retain the experience flip. Do not put a monogram over the photograph.
+Keep the MHE mark, full name and original portrait. Preserve the experience flip and keep the face unobstructed.
 
 ## Materials and hierarchy
 
@@ -8,10 +8,10 @@ The whole page inherits the selected theme. Use carbon #101112, ivory #F3F0E8, o
 
 ## Motion and fallback
 
-The portrait is framed by a procedural array of orange fins. A second Three.js canvas in the project index changes shape, color and orientation as the reader moves between exhibits. Both use instanced geometry and stop after motion settles. Reduced motion and WebGL failure keep decorative static artwork. Do not use the former desk or overlay text on the face. Career history follows About, with a direct work link in the hero.
+The portrait sits on a frosted glass card with two floating orange spheres. The project gallery uses a Three.js sculpture that changes with the active exhibit. Preserve the static fallback for reduced motion and WebGL failure. Career history follows About, with a direct work link in the hero.
 
 ## Editorial sections
 
-The introduction pairs a personal statement with education, engineering and research experience. The exhibition gives text and features priority over compact images. Private work uses only approved text and an abstract illustration. The research spread uses a Georgia article title, orange citation text and expandable model descriptions. The timeline, expertise, academic record and document index use rules and whitespace. Contact ends the reading surface with a direct email option alongside the form.
+The introduction pairs a personal statement with education, engineering and research experience. The exhibition gives text and features priority over compact images. Use only approved public imagery and details for restricted work. The research spread uses a Georgia article title, orange citation text and expandable model descriptions. The timeline, expertise, academic record and document index use rules and whitespace. Contact ends the reading surface with a direct email option alongside the form.
 
-Final captures are in [docs/revised](docs/revised). The research spread uses the selected page background and a captioned equipment image. The education section pairs an academic record with a recognition timeline. Documents use expandable previews. Contact ends with a compact invitation and a separate message form.
+The research section includes the DOI, ORCID profile and results table. The education section pairs an academic record with a recognition timeline. Documents use expandable previews. Contact ends with a compact invitation and a separate message form.

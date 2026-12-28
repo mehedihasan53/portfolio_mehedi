@@ -35,7 +35,7 @@ header { margin:0 auto;clip-path:none;box-shadow:none;max-width:none; }
 .nav .btn.p:hover { color:var(--orange); }
 .nav .tg { border:none; }
 .nav .links.open { background:var(--carbon);border-radius:0;top:100%;max-height:calc(100svh - var(--bar-height));overflow-y:auto; }
-.card,.btn,.chip,dialog,.lvl,.contact-field :is(input,textarea) { border-radius:2px; }
+.card,.btn,.chip,dialog,.contact-field :is(input,textarea) { border-radius:2px; }
 .btn { min-height:44px;transition:transform .2s var(--ease),background-color .2s,color .2s; }
 .btn:active { transform:translateY(1px); }
 .card { backdrop-filter:none; }
@@ -52,8 +52,7 @@ h3 { letter-spacing:-.025em; }
   align-content:center;position:relative;isolation:isolate;
 }
 .signature { grid-area:1 / 1;pointer-events:none;z-index:2; }
-.imprint,.print-back small,.eyebrow,.tag { font:700 12px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em; }
-.imprint { color:var(--orange); }
+.print-back small,.eyebrow,.tag { font:700 12px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em; }
 .engineered h1 {
   margin:.16em 0 .14em -.045em;
   font:900 min(11.7vw,17svh,198px)/.89 Arial,Helvetica,sans-serif;
@@ -121,7 +120,6 @@ h3 { letter-spacing:-.025em; }
   .identity .lead { font-size:15px; }
   .identity .cta { margin-top:14px; }
   .identity .btn { padding-inline:10px; }
-  .imprint { font-size:11px; }
   .nav { gap:6px; }
   .nav .tg { width:36px; }
   .logo { font-size:29px; }
@@ -148,14 +146,6 @@ h3 { letter-spacing:-.025em; }
 }
 @media(prefers-reduced-motion:reduce) {
   .engineered *,dialog[open] {animation:none!important;transition:none!important;}
-}
-
-/* Constrain intrinsic image sizes before deferred artwork loads. */
-.pc .ab { min-width:0; }
-#rgrid .ab { position:relative; }
-#rgrid .ab .art { position:absolute;inset:0; }
-@media(max-width:860px) {
-  #rgrid .ab { height:110px; }
 }
 
 @media(max-width:760px) {

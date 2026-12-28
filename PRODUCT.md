@@ -20,7 +20,7 @@ Mehedi is a software engineer, full-stack web developer and AI and deep learning
 
 ## Capabilities and Constraints
 
-Keep six primary projects in the approved order in docs/content-inventory.md, led by Blood Donation Platform and PawMart. Keep research separately citable. Preserve project details, CV and resume access, GitHub, contact form and email fallback, themes, responsive layouts, keyboard interaction, reduced motion and static alternatives to the scroll-driven sculptures.
+Keep six primary projects in the approved order in src/data/projects.js, led by MHE Store, Blood Donation Platform and PawMart. Keep research separately citable. Preserve project details, CV and resume access, GitHub, contact form and email fallback, themes, responsive layouts, keyboard interaction, reduced motion and static alternatives to the scroll-driven sculptures.
 
 ## Evidence on Hand
 
